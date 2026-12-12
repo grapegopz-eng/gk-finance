@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gk-finance-pwa-v2.0';
+const CACHE_NAME = 'gk-finance-pwa-v2.1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -24,7 +24,6 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const url = event.request.url;
-  // Never cache Google Apps Script API requests
   if (url.includes('script.google.com') || url.includes('script.googleusercontent.com')) {
     return;
   }

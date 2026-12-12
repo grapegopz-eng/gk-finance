@@ -1,7 +1,7 @@
 {
   "name": "Go & Kratae Wealth OS",
   "short_name": "GoKratae Fin",
-  "description": "Personal Finance, Debt Avalanche, Investment DCA & Shared Expense Tracker",
+  "description": "Personal Finance, Debt Avalanche, Investment DCA & Shared Expense Tracker v2.1",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
