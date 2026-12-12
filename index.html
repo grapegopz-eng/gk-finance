@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <title>Go & Kratae Wealth OS v2.2</title>
+  <title>Go & Kratae Wealth OS v2.3</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -236,7 +236,7 @@
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
           <div class="d-flex align-items-center gap-1 mb-1 flex-wrap">
-            <span class="badge bg-white bg-opacity-25 text-white fw-normal" style="font-size:10px;">Wealth OS v2.2</span>
+            <span class="badge bg-white bg-opacity-25 text-white fw-normal" style="font-size:10px;">Wealth OS v2.3</span>
             <button type="button" class="profile-pill-btn" id="hdrProfileBtn" onclick="toggleDeviceProfile()" title="แตะเพื่อสลับโปรไฟล์เครื่อง">💙 โก้</button>
             <span id="syncPill"><span class="spinner-border spinner-border-sm" style="width:10px;height:10px;"></span></span>
           </div>
@@ -250,6 +250,22 @@
           <button class="hdr-icon-btn" onclick="togglePrivacyMode()" id="privacyBtn" title="ซ่อน/แสดงตัวเลข">👁️</button>
           <button class="hdr-icon-btn" onclick="loadData(true)" id="refreshBtn" title="รีซิงก์ข้อมูล">🔄</button>
           <button class="hdr-icon-btn" onclick="toggleTheme()" id="themeBtn" title="สลับ Dark Mode">🌙</button>
+        </div>
+      </div>
+
+      <!-- Current Remaining Savings Balance Pill (v2.3) -->
+      <div class="glass-pill mb-2 d-flex justify-content-between align-items-center" style="cursor:pointer;background:rgba(16,185,129,0.18);border-color:rgba(110,231,183,0.4);" onclick="goTab('tracking')" title="แตะเพื่อดูยอดเงินเก็บคงเหลือรายเดือน">
+        <div>
+          <div class="d-flex align-items-center gap-1">
+            <span style="font-size:11px;" class="opacity-90">💰 เงินเก็บ ณ ปัจจุบันคงเหลือ</span>
+            <span class="badge bg-white bg-opacity-25 text-white" id="uiSavReserveBadge" style="font-size:9px;">-</span>
+          </div>
+          <div class="fs-4 fw-bold text-white lh-sm mt-1 money-val" id="uiCurrentSavings">฿0</div>
+        </div>
+        <div class="text-end">
+          <div style="font-size:10px;" class="opacity-75">ตามแผน Forecast รอบนี้</div>
+          <div class="fw-bold text-warning small money-val" id="uiCurrentForecastSav">-</div>
+          <div style="font-size:10px;" class="opacity-75">เลือกดูรายเดือน ›</div>
         </div>
       </div>
 
@@ -735,13 +751,55 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 5: MONTHLY TRACKING, AI ADVISOR, INSTALLMENTS, BUDGETS & PROJECTS ==================== -->
+    <!-- ==================== TAB 5: MONTHLY SAVINGS, TRACKING, AI ADVISOR, INSTALLMENTS, BUDGETS & PROJECTS ==================== -->
     <div id="tab-tracking" class="page-section">
+      <!-- Selectable Month Savings Card (v2.3) -->
+      <div class="card-modern p-3 border-start border-4 border-success">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <h6 class="fw-bold mb-0">💰 เงินเก็บคงเหลือประจำเดือน</h6>
+            <div class="text-muted" style="font-size:10px;" id="trkSavCycleCaption">เลือกเดือนเพื่อดูยอดเงินเก็บคงเหลือ</div>
+          </div>
+          <div class="d-flex align-items-center gap-1">
+            <button type="button" class="btn btn-sm btn-light border px-2 py-0" id="btnPrevCycle" onclick="stepTrackingCycle(1)" title="เดือนก่อนหน้า">◀</button>
+            <select class="form-select form-select-sm fw-bold text-primary border-primary" id="trackCycleSelect" style="width:102px;font-size:11px;" onchange="renderMonthlyTracking()"></select>
+            <button type="button" class="btn btn-sm btn-light border px-2 py-0" id="btnNextCycle" onclick="stepTrackingCycle(-1)" title="เดือนถัดไป">▶</button>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <div class="kpi-mini border-success">
+              <div class="text-muted" style="font-size:10px;">💰 เงินเก็บคงเหลือจริง</div>
+              <div class="fw-bold text-success fs-5 lh-sm mt-1 money-val" id="trkSavActualEnd">฿0</div>
+              <div class="text-muted mt-1" style="font-size:9.5px;" id="trkSavActualSub">-</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="kpi-mini border-primary">
+              <div class="text-muted" style="font-size:10px;">📊 ตามแผน Forecast</div>
+              <div class="fw-bold text-primary fs-5 lh-sm mt-1 money-val" id="trkSavForecastEnd">-</div>
+              <div class="text-muted mt-1" style="font-size:9.5px;" id="trkSavForecastSub">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-1 mb-2 text-center">
+          <div class="col-4"><div class="kpi-mini py-1 px-1"><div class="text-muted" style="font-size:9.5px;">ยกมาต้นเดือน</div><div class="fw-bold small money-val" id="trkSavOpen">฿0</div></div></div>
+          <div class="col-4"><div class="kpi-mini py-1 px-1"><div class="text-muted" style="font-size:9.5px;">เข้าเงินเก็บ</div><div class="fw-bold text-success small money-val" id="trkSavIn">+฿0</div></div></div>
+          <div class="col-4"><div class="kpi-mini py-1 px-1"><div class="text-muted" style="font-size:9.5px;">ตัดจ่ายเงินเก็บ</div><div class="fw-bold text-danger small money-val" id="trkSavOut">-฿0</div></div></div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center pt-1 border-top" style="font-size:11px;">
+          <span class="fw-semibold" id="trkSavReserveStatus">-</span>
+          <button type="button" class="btn btn-sm btn-light border py-0 px-2" style="font-size:11px;" onclick="openReconcileSheet()">⚖️ กระทบยอด</button>
+        </div>
+      </div>
+
       <div class="card-modern p-3">
         <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">📅 Monthly Tracking</h6><div class="text-muted" style="font-size:10px;">ประวัติ • เคลียร์ยอด • วิเคราะห์ AI</div></div>
+          <div><h6 class="fw-bold mb-0">📅 รายการประจำเดือน</h6><div class="text-muted" style="font-size:10px;">ประวัติ • เคลียร์ยอด • วิเคราะห์ AI</div></div>
           <div class="d-flex gap-1">
-            <select class="form-select form-select-sm fw-bold text-primary" id="trackCycleSelect" style="width:98px;font-size:11px;" onchange="renderMonthlyTracking()"></select>
             <button class="btn btn-sm btn-outline-primary px-2" style="font-size:11px;" onclick="runFixedPlans()" title="ดึง Fix Plan (เช็กช่วงวัน & กันซ้ำ)">+Fix</button>
             <button class="btn btn-sm btn-info text-white px-2" style="font-size:11px;" onclick="runAiMonthlyAdvisor()" title="ให้ AI วิเคราะห์เดือนนี้">🤖</button>
             <button class="btn btn-sm btn-outline-secondary px-2" style="font-size:11px;" onclick="copyMonthlyDigest()" title="คัดลอกสรุปประจำเดือน">📋</button>
@@ -1102,8 +1160,8 @@
   </div>
 
   <script>
-    const CACHE_KEY = 'gk_fin_cache_v22';
-    const OFFLINE_QUEUE_KEY = 'gk_fin_offline_queue_v22';
+    const CACHE_KEY = 'gk_fin_cache_v23';
+    const OFFLINE_QUEUE_KEY = 'gk_fin_offline_queue_v23';
     const API_URL_KEY = 'gk_fin_api_url';
     const API_SECRET_KEY = 'gk_fin_api_secret';
     const THEME_KEY = 'gk_fin_theme';
@@ -1278,7 +1336,7 @@
       updateOfflineQueueUI();
 
       try {
-        const cached = localStorage.getItem(CACHE_KEY) || localStorage.getItem('gk_fin_cache_v21');
+        const cached = localStorage.getItem(CACHE_KEY) || localStorage.getItem('gk_fin_cache_v22');
         if (cached) {
           appData = JSON.parse(cached);
           renderApp(appData, true);
@@ -1412,6 +1470,32 @@
       document.getElementById('upgradeBanner').classList.toggle('d-none', !data.needsPWAUpgrade);
       document.getElementById('uiCycle').innerText = data.currentCycle;
       document.getElementById('uiTotalDebt').innerText = '฿' + Math.round(data.totalDebt || 0).toLocaleString();
+
+      // Current Remaining Savings Pill (Hero Header v2.3)
+      const curSav = (data.savingsAsOfToday !== undefined && data.savingsAsOfToday !== null)
+        ? Number(data.savingsAsOfToday) : (Number(data.savingsLedgerBalance) || 0);
+      const reserveTarget = Number(data.emergencyReserve) || 50000;
+      const curSavEl = document.getElementById('uiCurrentSavings');
+      curSavEl.innerText = (curSav < 0 ? '-฿' : '฿') + Math.round(Math.abs(curSav)).toLocaleString();
+      curSavEl.className = 'fs-4 fw-bold lh-sm mt-1 money-val ' + (curSav < 0 ? 'text-danger' : 'text-white');
+
+      const resDiff = curSav - reserveTarget;
+      const resBadge = document.getElementById('uiSavReserveBadge');
+      if (resDiff >= 0) {
+        resBadge.innerText = '✅ เหนือสำรอง +฿' + Math.round(resDiff).toLocaleString();
+        resBadge.className = 'badge bg-success bg-opacity-75 text-white';
+      } else {
+        resBadge.innerText = '⚠️ ต่ำกว่าสำรอง ฿' + Math.round(Math.abs(resDiff)).toLocaleString();
+        resBadge.className = 'badge bg-danger bg-opacity-75 text-white';
+      }
+
+      const curFcSavEl = document.getElementById('uiCurrentForecastSav');
+      if (data.currentForecastSavings !== undefined && data.currentForecastSavings !== null) {
+        const fcV = Number(data.currentForecastSavings);
+        curFcSavEl.innerText = (fcV < 0 ? '-฿' : '฿') + Math.round(Math.abs(fcV)).toLocaleString();
+      } else {
+        curFcSavEl.innerText = '—';
+      }
 
       const remDays = Math.max(1, data.remainingDays || 1);
       const totalDays = Math.max(1, data.totalDaysInCycle || 30);
@@ -1940,7 +2024,7 @@
     function getSelectedReconcileSysBal() {
       if (!appData) return 0;
       const basis = document.getElementById('recBasis').value;
-      return basis === 'all' ? (appData.totalNetAllTime || 0) : (appData.savingsLedgerBalance || 0);
+      return basis === 'all' ? (appData.totalNetAllTime || 0) : ((appData.savingsAsOfToday !== undefined && appData.savingsAsOfToday !== null) ? appData.savingsAsOfToday : (appData.savingsLedgerBalance || 0));
     }
 
     function updateReconcileSystemLabel() {
@@ -2271,13 +2355,120 @@
     // ==========================================
     // Monthly Tracking (Cross-Payer + Custom Split + MoM Category Budgets + Installment Tracker)
     // ==========================================
+    function fmtBahtSigned(v) {
+      const n = Math.round(Number(v) || 0);
+      return (n < 0 ? '-฿' : '฿') + Math.abs(n).toLocaleString();
+    }
+
     function populateTrackingCycles(cycles, cur) {
       const sel = document.getElementById('trackCycleSelect');
       if (!cycles || !cycles.length) return;
       const prev = sel.value || cur;
-      sel.innerHTML = cycles.map(c => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join('') + '<option value="ALL">ทั้งหมด</option>';
+      sel.innerHTML = cycles.map(c => `<option value="${escHtml(c)}">${escHtml(c)}${c === cur ? ' ★' : ''}</option>`).join('') + '<option value="ALL">ทั้งหมด</option>';
       sel.value = (cycles.includes(prev) || prev === 'ALL') ? prev : cur;
       renderMonthlyTracking();
+    }
+
+    // Stepper: delta +1 = older month (down in desc list), -1 = newer month (up in desc list)
+    function stepTrackingCycle(delta) {
+      const sel = document.getElementById('trackCycleSelect');
+      const cycles = (appData && appData.availableCycles) ? appData.availableCycles : [];
+      if (!cycles.length) return;
+      const curIdx = cycles.indexOf(sel.value);
+      if (curIdx === -1) {
+        sel.value = appData.currentCycle || cycles[0];
+      } else {
+        const nextIdx = curIdx + delta;
+        if (nextIdx >= 0 && nextIdx < cycles.length) sel.value = cycles[nextIdx];
+      }
+      renderMonthlyTracking();
+    }
+
+    function renderMonthlySavingsCard(chosen) {
+      if (!appData) return;
+      const cycles = appData.availableCycles || [];
+      const idx = cycles.indexOf(chosen);
+      document.getElementById('btnPrevCycle').disabled = (idx === -1 || idx >= cycles.length - 1);
+      document.getElementById('btnNextCycle').disabled = (idx <= 0);
+
+      const reserve = Number(appData.emergencyReserve) || 50000;
+      const initSav = Number(appData.initialSaving) || 0;
+      const todaySav = (appData.savingsAsOfToday !== undefined && appData.savingsAsOfToday !== null)
+        ? Number(appData.savingsAsOfToday) : (Number(appData.savingsLedgerBalance) || 0);
+
+      if (chosen === 'ALL') {
+        let totIn = 0, totOut = 0;
+        const mMap = appData.monthlySavingsMap || {};
+        Object.values(mMap).forEach(m => { totIn += (m.inflowActual || 0); totOut += (m.outflowActual || 0); });
+        document.getElementById('trkSavCycleCaption').innerText = 'สรุปยอดเงินเก็บสะสมทั้งหมด (ณ วันนี้)';
+        document.getElementById('trkSavActualEnd').innerText = fmtBahtSigned(todaySav);
+        document.getElementById('trkSavActualEnd').className = 'fw-bold fs-5 lh-sm mt-1 money-val ' + (todaySav >= 0 ? 'text-success' : 'text-danger');
+        document.getElementById('trkSavActualSub').innerText = `ตั้งต้น ${fmtBahtSigned(initSav)} • รวมทุกรอบถึงวันนี้`;
+
+        const fcNow = appData.currentForecastSavings;
+        document.getElementById('trkSavForecastEnd').innerText = (fcNow !== null && fcNow !== undefined) ? fmtBahtSigned(fcNow) : '—';
+        document.getElementById('trkSavForecastSub').innerText = `ตามแผน Forecast รอบปัจจุบัน (${appData.currentCycle})`;
+
+        document.getElementById('trkSavOpen').innerText = fmtBahtSigned(initSav);
+        document.getElementById('trkSavIn').innerText = '+฿' + Math.round(totIn).toLocaleString();
+        document.getElementById('trkSavOut').innerText = '-฿' + Math.round(totOut).toLocaleString();
+
+        const diff = todaySav - reserve;
+        const stEl = document.getElementById('trkSavReserveStatus');
+        stEl.innerText = diff >= 0
+          ? `✅ เหนือสำรองฉุกเฉิน (฿${reserve.toLocaleString()}) อยู่ +฿${Math.round(diff).toLocaleString()}`
+          : `⚠️ ต่ำกว่าสำรองฉุกเฉิน ฿${Math.round(Math.abs(diff)).toLocaleString()}`;
+        stEl.className = 'fw-semibold ' + (diff >= 0 ? 'text-success' : 'text-danger');
+        return;
+      }
+
+      const info = (appData.monthlySavingsMap && appData.monthlySavingsMap[chosen]) || {
+        openingActual: initSav, inflowActual: 0, outflowActual: 0, netActual: 0, endingActual: initSav,
+        hasForecast: false, forecastOpening: null, forecastNet: null, forecastEnding: null
+      };
+
+      const isCurrent = (chosen === appData.currentCycle);
+      const isFuture = (chosen > appData.currentCycle);
+      document.getElementById('trkSavCycleCaption').innerText = isCurrent
+        ? `รอบบิลปัจจุบัน (${chosen}) • แสดงยอดจริงและแผน Forecast`
+        : (isFuture ? `รอบบิลล่วงหน้า (${chosen}) • วางแผนยอดเงินเก็บ` : `รอบบิลย้อนหลัง (${chosen}) • ยอดสะสมสิ้นรอบ`);
+
+      const endActual = Number(info.endingActual) || 0;
+      const actEl = document.getElementById('trkSavActualEnd');
+      actEl.innerText = fmtBahtSigned(endActual);
+      actEl.className = 'fw-bold fs-5 lh-sm mt-1 money-val ' + (endActual >= 0 ? 'text-success' : 'text-danger');
+
+      const netAct = Number(info.netActual) || 0;
+      const netSign = netAct >= 0 ? '+' : '-';
+      document.getElementById('trkSavActualSub').innerText = isCurrent
+        ? `ณ วันนี้ ${fmtBahtSigned(todaySav)} • เดือนนี้ ${netSign}฿${Math.abs(Math.round(netAct)).toLocaleString()}`
+        : `สุทธิเดือนนี้ ${netSign}฿${Math.abs(Math.round(netAct)).toLocaleString()}`;
+
+      const fcEl = document.getElementById('trkSavForecastEnd');
+      if (info.hasForecast && info.forecastEnding !== null) {
+        const fcEnd = Number(info.forecastEnding);
+        const fcNet = Number(info.forecastNet) || 0;
+        fcEl.innerText = fmtBahtSigned(fcEnd);
+        fcEl.className = 'fw-bold fs-5 lh-sm mt-1 money-val ' + (fcEnd >= 0 ? 'text-primary' : 'text-danger');
+        document.getElementById('trkSavForecastSub').innerText = `สุทธิในแผน ${fcNet >= 0 ? '+' : '-'}฿${Math.abs(Math.round(fcNet)).toLocaleString()}`;
+      } else {
+        fcEl.innerText = '—';
+        fcEl.className = 'fw-bold fs-5 lh-sm mt-1 text-muted';
+        document.getElementById('trkSavForecastSub').innerText = 'ไม่อยู่ในช่วง Forecast_30Y';
+      }
+
+      document.getElementById('trkSavOpen').innerText = fmtBahtSigned(info.openingActual);
+      document.getElementById('trkSavIn').innerText = '+฿' + Math.round(info.inflowActual || 0).toLocaleString();
+      document.getElementById('trkSavOut').innerText = '-฿' + Math.round(info.outflowActual || 0).toLocaleString();
+
+      const compareVal = (isFuture && info.hasForecast && info.forecastEnding !== null) ? Number(info.forecastEnding) : endActual;
+      const compareLabel = (isFuture && info.hasForecast) ? 'ตามแผน' : 'ยอดจริง';
+      const diff = compareVal - reserve;
+      const stEl = document.getElementById('trkSavReserveStatus');
+      stEl.innerText = diff >= 0
+        ? `✅ ${compareLabel}เหนือสำรองฉุกเฉิน +฿${Math.round(diff).toLocaleString()}`
+        : `⚠️ ${compareLabel}ต่ำกว่าสำรองฉุกเฉิน ฿${Math.round(Math.abs(diff)).toLocaleString()}`;
+      stEl.className = 'fw-semibold ' + (diff >= 0 ? 'text-success' : 'text-danger');
     }
 
     function setCcViewMode(mode) {
@@ -2357,6 +2548,7 @@
     function renderMonthlyTracking() {
       if (!appData || !appData.transactions) return;
       const chosen = document.getElementById('trackCycleSelect').value;
+      renderMonthlySavingsCard(chosen);
       const tab = document.querySelector('input[name="trkOwnerTab"]:checked').value;
       const kw = (document.getElementById('trkSearchInput').value || '').trim().toLowerCase();
       const accFilter = document.getElementById('trkAccountFilter').value || 'ALL';
@@ -2580,6 +2772,8 @@
         `${document.getElementById('trkSettlementBanner').innerText}`,
         `💳 ยอดบัตรเครดิต: ${document.getElementById('ccTotalSum').innerText}`,
         `📦 ภาระผ่อนรายเดือน: ${document.getElementById('instMonthlySum').innerText}`,
+        `💰 เงินเก็บคงเหลือสิ้นรอบ (จริง): ${document.getElementById('trkSavActualEnd').innerText}`,
+        `📊 เงินเก็บคงเหลือตามแผน (Forecast): ${document.getElementById('trkSavForecastEnd').innerText}`,
         `🏦 หนี้คงเหลือรวม: ฿${Math.round(appData.totalDebt || 0).toLocaleString()}`,
         `💎 สินทรัพย์จริงรวม: ฿${Math.round(appData.totalAssets || 0).toLocaleString()}`
       ];
