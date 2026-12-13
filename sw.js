@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gk-finance-pwa-v2.3';
+const CACHE_NAME = 'gk-finance-pwa-v2.3.2';
 const APP_SHELL = [
   './',
   './index.html',

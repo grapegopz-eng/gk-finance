@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <title>Go & Kratae Wealth OS v2.3</title>
+  <title>Go & Kratae Wealth OS v2.3.2.2</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -236,7 +236,7 @@
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
           <div class="d-flex align-items-center gap-1 mb-1 flex-wrap">
-            <span class="badge bg-white bg-opacity-25 text-white fw-normal" style="font-size:10px;">Wealth OS v2.3</span>
+            <span class="badge bg-white bg-opacity-25 text-white fw-normal" style="font-size:10px;">Wealth OS v2.3.2</span>
             <button type="button" class="profile-pill-btn" id="hdrProfileBtn" onclick="toggleDeviceProfile()" title="แตะเพื่อสลับโปรไฟล์เครื่อง">💙 โก้</button>
             <span id="syncPill"><span class="spinner-border spinner-border-sm" style="width:10px;height:10px;"></span></span>
           </div>
@@ -276,7 +276,7 @@
               <span class="small opacity-75">💙 งบกิน โก้</span>
               <span class="badge bg-white bg-opacity-25" style="font-size:10px;">เหลือ <span id="uiRemDaysGo">0</span> วัน</span>
             </div>
-            <div class="fs-5 fw-bold text-info mt-1 money-val" id="uiGoDailyRem">฿0</div>
+            <div class="d-flex align-items-baseline gap-1 mt-1"><div class="fs-5 fw-bold text-info money-val" id="uiGoDailyRem">฿0</div><span id="uiGoAdjBadge" class="badge bg-success bg-opacity-75 d-none money-val" style="font-size:9px;"></span></div>
             <div class="pace-track"><div class="pace-fill" id="goPaceBar" style="width:0%;background:#34d399;"></div><div class="pace-tick" id="goPaceTick" style="left:0%;"></div></div>
             <div style="font-size:10px;" class="opacity-75">วันละ <strong class="money-val">฿<span id="uiGoPerDay">0</span></strong> • <span id="goPaceText">0%</span></div>
           </div>
@@ -287,7 +287,7 @@
               <span class="small opacity-75">🩷 งบกิน แต</span>
               <span class="badge bg-white bg-opacity-25" style="font-size:10px;">เหลือ <span id="uiRemDaysKratae">0</span> วัน</span>
             </div>
-            <div class="fs-5 fw-bold text-white mt-1 money-val" id="uiKrataeDailyRem">฿0</div>
+            <div class="d-flex align-items-baseline gap-1 mt-1"><div class="fs-5 fw-bold text-white money-val" id="uiKrataeDailyRem">฿0</div><span id="uiKrAdjBadge" class="badge bg-success bg-opacity-75 d-none money-val" style="font-size:9px;"></span></div>
             <div class="pace-track"><div class="pace-fill" id="krPaceBar" style="width:0%;background:#34d399;"></div><div class="pace-tick" id="krPaceTick" style="left:0%;"></div></div>
             <div style="font-size:10px;" class="opacity-75">วันละ <strong class="money-val">฿<span id="uiKrataePerDay">0</span></strong> • <span id="krPaceText">0%</span></div>
           </div>
@@ -522,7 +522,7 @@
           <!-- Cross-Payer & Custom Split Box -->
           <div class="p-2 bg-light border rounded-3 mb-2" id="payerSplitBox">
             <div class="row g-2 align-items-center">
-              <div class="col-6">
+              <div class="col-6" id="paidByCol">
                 <label class="text-muted d-block" style="font-size:10px;">💳 ใครเป็นคนจ่ายเงินจริง?</label>
                 <select class="form-select form-select-sm rounded-3" id="txPaidBy" onchange="updateCrossPayerHint()">
                   <option value="Go">💙 โก้ (Go) จ่าย</option><option value="Kratae">🩷 แต (Kratae) จ่าย</option>
@@ -552,8 +552,11 @@
               <select class="form-select rounded-3 fw-semibold" id="txAccount" onchange="onPaymentRuleChange()"></select>
             </div>
             <div class="col-6 d-none" id="txTransferToCol">
-              <label class="form-label small text-primary fw-semibold mb-1">โอนเข้าบัญชี (ปลายทาง)</label>
-              <select class="form-select rounded-3 fw-semibold border-primary" id="txTransferTo"></select>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label small text-primary fw-semibold mb-0">โอนเข้าบัญชี</label>
+                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:10px;" onclick="swapTransferAccounts()">⇄ สลับ</button>
+              </div>
+              <select class="form-select rounded-3 fw-semibold border-primary" id="txTransferTo" onchange="onPaymentRuleChange()"></select>
             </div>
           </div>
 
@@ -977,8 +980,12 @@
             <div class="col-6"><label class="small text-muted">ผู้รับผิดชอบ</label><select id="editTxOwner" class="form-select form-select-sm"><option value="Go">Go</option><option value="Kratae">Kratae</option><option value="Shared">Shared</option></select></div>
           </div>
           <div class="row g-2 mb-2">
-            <div class="col-6"><label class="small text-muted">ประเภท</label><select id="editTxType" class="form-select form-select-sm"><option value="รายจ่ายรายวัน">รายจ่ายทั่วไป</option><option value="รายจ่ายประจำ/หนี้">บิล/โป๊ะหนี้</option><option value="รายรับ">รายรับ</option><option value="โอนระหว่างบัญชี">โอนระหว่างบัญชี</option><option value="เคลียร์ส่วนกลาง">เคลียร์ส่วนกลาง</option><option value="ชำระบัตรเครดิต">ชำระบัตรเครดิต</option></select></div>
-            <div class="col-6"><label class="small text-muted">ช่องทางชำระ</label><select id="editTxAccount" class="form-select form-select-sm"></select></div>
+            <div class="col-6"><label class="small text-muted">ประเภท</label><select id="editTxType" class="form-select form-select-sm" onchange="onEditTxTypeChange()"><option value="รายจ่ายรายวัน">รายจ่ายทั่วไป</option><option value="รายจ่ายประจำ/หนี้">บิล/โป๊ะหนี้</option><option value="รายรับ">รายรับ</option><option value="โอนระหว่างบัญชี">โอนระหว่างบัญชี</option><option value="เคลียร์ส่วนกลาง">เคลียร์ส่วนกลาง</option><option value="ชำระบัตรเครดิต">ชำระบัตรเครดิต</option></select></div>
+            <div class="col-6"><label class="small text-muted" id="editTxAccountLabel">ช่องทางชำระ</label><select id="editTxAccount" class="form-select form-select-sm"></select></div>
+          </div>
+          <div class="mb-2 d-none" id="editTxTransferToBox">
+            <label class="small text-primary fw-semibold">🔁 โอนเข้าบัญชี (ปลายทาง)</label>
+            <select id="editTxTransferTo" class="form-select form-select-sm border-primary"></select>
           </div>
           <div class="row g-2 mb-2">
             <div class="col-6"><label class="small text-muted">หมวดหมู่</label><input type="text" id="editTxCategory" class="form-control form-control-sm" required></div>
@@ -1160,8 +1167,8 @@
   </div>
 
   <script>
-    const CACHE_KEY = 'gk_fin_cache_v23';
-    const OFFLINE_QUEUE_KEY = 'gk_fin_offline_queue_v23';
+    const CACHE_KEY = 'gk_fin_cache_v232';
+    const OFFLINE_QUEUE_KEY = 'gk_fin_offline_queue_v232';
     const API_URL_KEY = 'gk_fin_api_url';
     const API_SECRET_KEY = 'gk_fin_api_secret';
     const THEME_KEY = 'gk_fin_theme';
@@ -1336,7 +1343,7 @@
       updateOfflineQueueUI();
 
       try {
-        const cached = localStorage.getItem(CACHE_KEY) || localStorage.getItem('gk_fin_cache_v22');
+        const cached = localStorage.getItem(CACHE_KEY) || localStorage.getItem('gk_fin_cache_v23') || localStorage.getItem('gk_fin_cache_v22');
         if (cached) {
           appData = JSON.parse(cached);
           renderApp(appData, true);
@@ -1504,20 +1511,38 @@
 
       const goBudget = data.dailyBudgetGo || 6000;
       const krBudget = data.dailyBudgetKratae || 6000;
-      const goUsed = data.cycleDailyGo || 0;
-      const krUsed = data.cycleDailyKratae || 0;
-      const goRem = goBudget - goUsed;
-      const krRem = krBudget - krUsed;
+      const goAdj = Number(data.cycleDailyAdjGo) || 0;
+      const krAdj = Number(data.cycleDailyAdjKratae) || 0;
+      const goEffBudget = Math.max(1, goBudget + goAdj);
+      const krEffBudget = Math.max(1, krBudget + krAdj);
+      const goUsedGross = (data.cycleDailyGrossGo !== undefined && data.cycleDailyGrossGo !== null) ? Number(data.cycleDailyGrossGo) : Math.max(0, Number(data.cycleDailyGo) || 0);
+      const krUsedGross = (data.cycleDailyGrossKratae !== undefined && data.cycleDailyGrossKratae !== null) ? Number(data.cycleDailyGrossKratae) : Math.max(0, Number(data.cycleDailyKratae) || 0);
+      const goRem = goBudget - (Number(data.cycleDailyGo) || 0);
+      const krRem = krBudget - (Number(data.cycleDailyKratae) || 0);
 
       document.getElementById('uiRemDaysGo').innerText = remDays;
-      document.getElementById('uiGoDailyRem').innerText = '฿' + Math.round(goRem).toLocaleString();
+      document.getElementById('uiGoDailyRem').innerText = fmtBahtSigned(goRem);
       document.getElementById('uiGoPerDay').innerText = Math.round(goRem / remDays).toLocaleString();
-      renderPaceIndicator(goUsed, goBudget, elapsedPct, 'goPaceBar', 'goPaceTick', 'goPaceText');
+      renderPaceIndicator(goUsedGross, goEffBudget, elapsedPct, 'goPaceBar', 'goPaceTick', 'goPaceText');
+      const goAdjEl = document.getElementById('uiGoAdjBadge');
+      if (Math.abs(goAdj) >= 1) {
+        goAdjEl.innerText = (goAdj > 0 ? '+฿' : '-฿') + Math.round(Math.abs(goAdj)).toLocaleString();
+        goAdjEl.className = 'badge money-val ' + (goAdj > 0 ? 'bg-success bg-opacity-75' : 'bg-danger bg-opacity-75');
+      } else {
+        goAdjEl.className = 'badge d-none money-val';
+      }
 
       document.getElementById('uiRemDaysKratae').innerText = remDays;
-      document.getElementById('uiKrataeDailyRem').innerText = '฿' + Math.round(krRem).toLocaleString();
+      document.getElementById('uiKrataeDailyRem').innerText = fmtBahtSigned(krRem);
       document.getElementById('uiKrataePerDay').innerText = Math.round(krRem / remDays).toLocaleString();
-      renderPaceIndicator(krUsed, krBudget, elapsedPct, 'krPaceBar', 'krPaceTick', 'krPaceText');
+      renderPaceIndicator(krUsedGross, krEffBudget, elapsedPct, 'krPaceBar', 'krPaceTick', 'krPaceText');
+      const krAdjEl = document.getElementById('uiKrAdjBadge');
+      if (Math.abs(krAdj) >= 1) {
+        krAdjEl.innerText = (krAdj > 0 ? '+฿' : '-฿') + Math.round(Math.abs(krAdj)).toLocaleString();
+        krAdjEl.className = 'badge money-val ' + (krAdj > 0 ? 'bg-success bg-opacity-75' : 'bg-danger bg-opacity-75');
+      } else {
+        krAdjEl.className = 'badge d-none money-val';
+      }
 
       // Investment Simulator
       document.getElementById('invMonthlyInput').value = data.monthlyInvestment || 0;
@@ -2074,9 +2099,12 @@
       const prevTx = document.getElementById('txAccount').value;
       document.getElementById('txAccount').innerHTML = opts;
       if (prevTx && active.some(a => a.name === prevTx)) document.getElementById('txAccount').value = prevTx;
+      const prevTo = document.getElementById('txTransferTo').value;
       document.getElementById('txTransferTo').innerHTML = opts;
-      if (active.length > 1) document.getElementById('txTransferTo').value = active[1].name;
+      if (prevTo && active.some(a => a.name === prevTo)) document.getElementById('txTransferTo').value = prevTo;
+      else if (active.length > 1) document.getElementById('txTransferTo').value = active[1].name;
       document.getElementById('editTxAccount').innerHTML = opts;
+      document.getElementById('editTxTransferTo').innerHTML = opts;
       document.getElementById('qpAccount').innerHTML = opts;
       document.getElementById('recAccount').innerHTML = active.filter(a => a.type === 'Savings').map(a => `<option value="${escHtml(a.name)}">${escHtml(a.name)}</option>`).join('') || '<option value="เงินเก็บ">เงินเก็บ</option>';
 
@@ -2147,6 +2175,24 @@
       document.getElementById('txAmount').focus();
     }
 
+    function getAccountTypeByName(name) {
+      const n = String(name || '').trim();
+      const acc = (appData && appData.accounts ? appData.accounts : []).find(a => a.name === n);
+      if (acc) return acc.type;
+      if (n.startsWith('CC-')) return 'CreditCard';
+      if (n === 'เงินกิน' || n.startsWith('เงินกิน')) return 'FoodBudget';
+      return 'Savings';
+    }
+
+    function swapTransferAccounts() {
+      const fromEl = document.getElementById('txAccount');
+      const toEl = document.getElementById('txTransferTo');
+      const tmp = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = tmp;
+      onPaymentRuleChange();
+    }
+
     function onOwnerChange(syncPayer) {
       const owner = document.getElementById('txOwner').value;
       if (syncPayer) {
@@ -2157,6 +2203,7 @@
       document.getElementById('splitQuickChips').classList.toggle('d-none', !isShared);
       if (isShared && !document.getElementById('txSplitGoPct').value) setSplitPct(50);
       updateCrossPayerHint();
+      onPaymentRuleChange();
     }
 
     function setSplitPct(goPct) {
@@ -2167,6 +2214,8 @@
     function onSplitGoInput() {
       const v = Math.min(100, Math.max(0, Number(document.getElementById('txSplitGoPct').value) || 0));
       document.getElementById('splitKrLabel').innerText = 100 - v;
+      const checked = document.querySelector('input[name="txType"]:checked');
+      if (checked && (checked.value === 'โอนระหว่างบัญชี' || checked.value === 'รายรับ')) onPaymentRuleChange();
     }
 
     function updateCrossPayerHint() {
@@ -2184,30 +2233,80 @@
       }
     }
 
+    let prevTxType = 'รายจ่ายรายวัน';
     function onPaymentRuleChange() {
-      const txType = document.querySelector('input[name="txType"]:checked').value;
+      const checkedEl = document.querySelector('input[name="txType"]:checked');
+      if (!checkedEl) return;
+      const txType = checkedEl.value;
       const isTransfer = (txType === 'โอนระหว่างบัญชี');
       const isIncome = (txType === 'รายรับ');
+      const owner = document.getElementById('txOwner').value;
+      const isShared = (owner === 'Shared');
 
-      document.getElementById('payerSplitBox').classList.toggle('d-none', isTransfer || isIncome);
+      // Default convenient direction (เงินเก็บ -> เงินกิน) when first switching into Transfer mode
+      if (isTransfer && prevTxType !== 'โอนระหว่างบัญชี') {
+        const fromSel = document.getElementById('txAccount');
+        const toSel = document.getElementById('txTransferTo');
+        const hasSav = Array.from(fromSel.options).some(o => o.value === 'เงินเก็บ');
+        const hasFood = Array.from(toSel.options).some(o => o.value === 'เงินกิน');
+        if (hasSav && hasFood) {
+          fromSel.value = 'เงินเก็บ';
+          toSel.value = 'เงินกิน';
+        }
+      }
+      prevTxType = txType;
+
+      const accName = document.getElementById('txAccount').value;
+      const toName = document.getElementById('txTransferTo').value;
+      const t = getAccountTypeByName(accName);
+      const toT = getAccountTypeByName(toName);
+      const acc = (appData && appData.accounts ? appData.accounts : []).find(a => a.name === accName);
+
+      // Show split controls for Shared transfers/income touching FoodBudget; hide paidBy for transfers/income
+      const showSplitOnly = (isTransfer || isIncome) && isShared && (t === 'FoodBudget' || (isTransfer && toT === 'FoodBudget'));
+      const showPayerBox = (!isTransfer && !isIncome) || showSplitOnly;
+      document.getElementById('payerSplitBox').classList.toggle('d-none', !showPayerBox);
+      document.getElementById('paidByCol').classList.toggle('d-none', isTransfer || isIncome);
+      document.getElementById('splitRatioCol').className = (showSplitOnly ? 'col-12' : 'col-6') + (isShared ? '' : ' d-none');
+      document.getElementById('splitQuickChips').classList.toggle('d-none', !isShared);
+      document.getElementById('crossPayerHint').classList.toggle('d-none', isTransfer || isIncome || !document.getElementById('crossPayerHint').innerText || (owner !== 'Go' && owner !== 'Kratae') || owner === document.getElementById('txPaidBy').value);
+
       document.getElementById('txCategoryCol').classList.toggle('d-none', isTransfer);
       document.getElementById('txTransferToCol').classList.toggle('d-none', !isTransfer);
       document.getElementById('txProjectCol').classList.toggle('d-none', isTransfer);
       document.getElementById('txNoteCol').className = isTransfer ? 'col-12' : 'col-6';
       document.getElementById('txAccountLabel').innerText = isTransfer ? 'จากบัญชี (ต้นทาง)' : 'ช่องทางการชำระ';
 
-      const accName = document.getElementById('txAccount').value;
-      const acc = (appData && appData.accounts ? appData.accounts : []).find(a => a.name === accName);
-      const t = acc ? acc.type : (accName.startsWith('CC-') ? 'CreditCard' : (accName === 'เงินกิน' ? 'FoodBudget' : 'Savings'));
+      const splitGo = Math.min(100, Math.max(0, Number(document.getElementById('txSplitGoPct').value) || 50));
+      const ownerTargetTxt = owner === 'Go' ? 'โก้' : (owner === 'Kratae' ? 'แต' : `โก้ ${splitGo}% / แต ${100 - splitGo}%`);
       const box = document.getElementById('accountRuleNotice');
 
       if (isTransfer) {
-        box.className = 'alert alert-secondary py-2 px-3 mb-2 rounded-3';
-        box.innerHTML = '<strong>🔁 โอนระหว่างบัญชี:</strong> ไม่นับเป็นรายรับ/รายจ่าย แต่ปรับยอดคงเหลือบัญชีเงินเก็บให้อัตโนมัติ';
         document.getElementById('installmentBox').classList.add('d-none');
+        if (accName === toName) {
+          box.className = 'alert alert-danger py-2 px-3 mb-2 rounded-3';
+          box.innerHTML = '<strong>⚠️ บัญชีซ้ำกัน:</strong> กรุณาเลือกบัญชีต้นทางและปลายทางให้ต่างกัน';
+        } else if (t === 'Savings' && toT === 'FoodBudget') {
+          box.className = 'alert alert-info py-2 px-3 mb-2 rounded-3';
+          box.innerHTML = `<strong>🔁 โอนเติมงบกิน:</strong> หัก <strong>💰 ${escHtml(accName)} (-)</strong> และ <strong>+เพิ่ม 🍽️ งบกิน (${ownerTargetTxt})</strong> ทันที (ไม่นับเป็นรายจ่ายซ้ำ)`;
+        } else if (t === 'FoodBudget' && toT === 'Savings') {
+          box.className = 'alert alert-success py-2 px-3 mb-2 rounded-3';
+          box.innerHTML = `<strong>🔁 โอนคืนเงินเก็บ:</strong> ลด <strong>🍽️ งบกิน (${ownerTargetTxt}) (-)</strong> และ <strong>+เพิ่ม 💰 ${escHtml(toName)}</strong> ทันที`;
+        } else if (toT === 'FoodBudget') {
+          box.className = 'alert alert-info py-2 px-3 mb-2 rounded-3';
+          box.innerHTML = `<strong>🔁 โอนเข้าเงินกิน:</strong> <strong>+เพิ่ม 🍽️ งบกิน (${ownerTargetTxt})</strong> ทันที`;
+        } else if (t === 'FoodBudget') {
+          box.className = 'alert alert-warning py-2 px-3 mb-2 rounded-3';
+          box.innerHTML = `<strong>🔁 โอนออกจากเงินกิน:</strong> ลด <strong>🍽️ งบกิน (${ownerTargetTxt}) (-)</strong> ทันที`;
+        } else {
+          box.className = 'alert alert-secondary py-2 px-3 mb-2 rounded-3';
+          box.innerHTML = `<strong>🔁 โอนระหว่างบัญชี:</strong> ${escHtml(accName)} → ${escHtml(toName)} (ไม่นับเป็นรายรับ/รายจ่าย)`;
+        }
       } else if (t === 'FoodBudget') {
         box.className = 'alert alert-info py-2 px-3 mb-2 rounded-3';
-        box.innerHTML = '<strong>🍽️ เงินกิน:</strong> หักงบกินรายวันของ Go/Kratae (ไม่กระทบยอด Forecast)';
+        box.innerHTML = isIncome
+          ? `<strong>🍽️ รายรับเข้าเงินกิน:</strong> <strong>+เพิ่มงบกินคงเหลือ (${ownerTargetTxt})</strong> ทันที (ไม่กระทบยอดเงินเก็บ/Forecast)`
+          : `<strong>🍽️ เงินกิน:</strong> หักงบกินรายวันของ ${ownerTargetTxt} (ไม่กระทบยอด Forecast)`;
         document.getElementById('installmentBox').classList.add('d-none');
         document.getElementById('txFreqMode').value = 'once';
       } else if (t === 'CreditCard') {
@@ -2216,7 +2315,9 @@
         document.getElementById('installmentBox').classList.remove('d-none');
       } else {
         box.className = 'alert alert-success py-2 px-3 mb-2 rounded-3';
-        box.innerHTML = `<strong>💰 ${escHtml(accName)}:</strong> ไม่หักงบกินรายวัน แต่นำไปหักลบใน Forecast`;
+        box.innerHTML = isIncome
+          ? `<strong>💰 รายรับเข้า ${escHtml(accName)}:</strong> +เพิ่มยอดเงินเก็บคงเหลือและใน Forecast`
+          : `<strong>💰 ${escHtml(accName)}:</strong> ไม่หักงบกินรายวัน แต่นำไปหักลบใน Forecast`;
         document.getElementById('installmentBox').classList.remove('d-none');
       }
       onFreqModeChange();
@@ -2299,6 +2400,12 @@
       }
     }
 
+    function onEditTxTypeChange() {
+      const isTrf = (document.getElementById('editTxType').value === 'โอนระหว่างบัญชี');
+      document.getElementById('editTxTransferToBox').classList.toggle('d-none', !isTrf);
+      document.getElementById('editTxAccountLabel').innerText = isTrf ? 'จากบัญชี (ต้นทาง)' : 'ช่องทางชำระ';
+    }
+
     function openEditTxModal(txId) {
       const item = (appData.transactions || []).find(t => t.id === txId);
       if (!item) return;
@@ -2320,6 +2427,22 @@
       }
       accSel.value = item.account;
 
+      const toSel = document.getElementById('editTxTransferTo');
+      Array.from(toSel.querySelectorAll('option[data-temp="1"]')).forEach(o => o.remove());
+      let resolvedTo = item.transferTo || '';
+      if (!resolvedTo && item.type === 'โอนระหว่างบัญชี' && String(item.category || '').indexOf('→') !== -1) {
+        resolvedTo = String(item.category).split('→').pop().trim();
+      }
+      if (resolvedTo && !Array.from(toSel.options).some(o => o.value === resolvedTo)) {
+        const opt = document.createElement('option');
+        opt.value = resolvedTo;
+        opt.textContent = '📌 ' + resolvedTo;
+        opt.setAttribute('data-temp', '1');
+        toSel.appendChild(opt);
+      }
+      if (resolvedTo) toSel.value = resolvedTo;
+      onEditTxTypeChange();
+
       document.getElementById('editTxCategory').value = item.category;
       document.getElementById('editTxAmount').value = item.amount;
       document.getElementById('editTxPaidBy').value = item.paidBy || 'Go';
@@ -2332,13 +2455,20 @@
 
     async function submitEditTx(e) {
       e.preventDefault();
+      const editType = document.getElementById('editTxType').value;
+      const editAcc = document.getElementById('editTxAccount').value;
+      const editTo = document.getElementById('editTxTransferTo').value;
+      if (editType === 'โอนระหว่างบัญชี' && editAcc === editTo) {
+        return showToast('บัญชีต้นทางและปลายทางต้องไม่ซ้ำกัน', 'err');
+      }
       bootstrap.Modal.getInstance(document.getElementById('editTxModal')).hide();
       await runAction('editTransaction', {
         id: document.getElementById('editTxId').value,
         date: document.getElementById('editTxDate').value,
         owner: document.getElementById('editTxOwner').value,
-        type: document.getElementById('editTxType').value,
-        account: document.getElementById('editTxAccount').value,
+        type: editType,
+        account: editAcc,
+        transferTo: editType === 'โอนระหว่างบัญชี' ? editTo : '',
         category: document.getElementById('editTxCategory').value,
         amount: document.getElementById('editTxAmount').value,
         paidBy: document.getElementById('editTxPaidBy').value,
@@ -2671,7 +2801,12 @@
         ? `<div class="text-center text-muted py-3 small">ไม่พบรายการที่ตรงเงื่อนไข</div>`
         : list.map(item => {
           const isInternal = (item.type === 'เคลียร์ส่วนกลาง' || item.type === 'ชำระบัตรเครดิต' || item.type === 'โอนระหว่างบัญชี');
-          const accB = isInternal ? `<span class="badge badge-internal ms-1">🔁 ${escHtml(item.account)}${item.transferTo ? '→' + escHtml(item.transferTo) : ''}</span>`
+          const trfFoodTag = (item.type === 'โอนระหว่างบัญชี' && item.transferTo)
+            ? (getAccountTypeByName(item.transferTo) === 'FoodBudget' && item.accType !== 'FoodBudget'
+              ? '<span class="badge bg-success ms-1" style="font-size:9px;">+งบกิน</span>'
+              : (item.accType === 'FoodBudget' && getAccountTypeByName(item.transferTo) !== 'FoodBudget'
+                ? '<span class="badge bg-danger ms-1" style="font-size:9px;">-งบกิน</span>' : '')) : '';
+          const accB = isInternal ? `<span class="badge badge-internal ms-1">🔁 ${escHtml(item.account)}${item.transferTo ? '→' + escHtml(item.transferTo) : ''}</span>${trfFoodTag}`
             : (item.accType === 'Savings' ? `<span class="badge badge-savings ms-1">💰 ${escHtml(item.account)}</span>`
             : (item.accType === 'CreditCard' ? `<span class="badge badge-cc ms-1">💳 ${escHtml(item.account)}</span>`
             : `<span class="badge badge-food ms-1">🍽️ ${escHtml(item.account)}</span>`));
