@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="GoKratae Fin">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#0f172a">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <title>Go & Kratae Wealth OS v2.3.2.2</title>
+  <title>Go & Kratae Wealth OS v2.4</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -21,136 +21,252 @@
 
   <style>
     :root {
-      --primary-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
-      --bg-body: #f1f5f9;
+      --primary-grad: linear-gradient(160deg, #0b132b 0%, #162955 58%, #1d4ed8 100%);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --bg-body: #f4f6fa;
       --bg-card: #ffffff;
       --bg-mini: #f8fafc;
-      --bg-input: #ffffff;
+      --bg-input: #f8fafc;
       --text-main: #0f172a;
       --text-muted: #64748b;
-      --border-col: rgba(226, 232, 240, 0.9);
-      --nav-bg: rgba(255, 255, 255, 0.94);
-      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --border-col: rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --shadow-card: 0 2px 14px rgba(15, 23, 42, 0.045);
     }
     [data-theme="dark"] {
-      --primary-grad: linear-gradient(135deg, #020617 0%, #0f172a 55%, #1d4ed8 100%);
-      --bg-body: #0b1120;
+      --primary-grad: linear-gradient(160deg, #050811 0%, #0d172e 60%, #17337a 100%);
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --bg-body: #070b14;
       --bg-card: #111827;
-      --bg-mini: #1e293b;
-      --bg-input: #1e293b;
+      --bg-mini: #182235;
+      --bg-input: #182235;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --border-col: rgba(51, 65, 85, 0.75);
-      --nav-bg: rgba(17, 24, 39, 0.94);
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --border-col: rgba(148, 163, 184, 0.14);
+      --nav-bg: rgba(17, 24, 39, 0.92);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.32);
     }
+
     * { -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Prompt', sans-serif;
       background: var(--bg-body);
       color: var(--text-main);
-      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
       transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
     }
-    /* Privacy Mode Blur */
-    body.privacy-on .money-val {
-      filter: blur(7px);
-      user-select: none;
-      transition: filter 0.18s ease;
-    }
-    .money-val { transition: filter 0.18s ease; }
+    .money-val { font-variant-numeric: tabular-nums; transition: filter 0.18s ease; }
+    body.privacy-on .money-val { filter: blur(7px); user-select: none; }
 
+    /* Context-Aware Hero Header */
     .hero-header {
       background: var(--primary-grad);
       color: #fff;
       border-radius: 0 0 28px 28px;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 22px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 18px;
+      box-shadow: 0 8px 24px rgba(11, 19, 43, 0.18);
+      transition: padding 0.2s ease, border-radius 0.2s ease;
     }
+    .hero-header.hero-compact {
+      border-radius: 0 0 20px 20px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      box-shadow: 0 4px 14px rgba(11, 19, 43, 0.14);
+    }
+
     .glass-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      padding: 11px 12px;
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 12px 13px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .glass-pill.profile-active {
-      border-color: rgba(250, 204, 21, 0.85);
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
+      border-color: rgba(250, 204, 21, 0.8);
+      box-shadow: 0 0 0 1.5px rgba(250, 204, 21, 0.28);
     }
+    .glass-savings {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(59, 130, 246, 0.16));
+      border: 1px solid rgba(167, 243, 208, 0.28);
+    }
+
     .pace-track {
-      position: relative; height: 6px; border-radius: 99px;
-      background: rgba(255, 255, 255, 0.22); overflow: visible; margin: 6px 0 3px;
+      position: relative; height: 5px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2); overflow: visible; margin: 7px 0 4px;
     }
     .pace-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
     .pace-tick {
       position: absolute; top: -2px; bottom: -2px; width: 2px;
-      background: #ffffff; border-radius: 2px; box-shadow: 0 0 4px rgba(0,0,0,0.45);
+      background: #ffffff; border-radius: 2px; box-shadow: 0 0 4px rgba(0,0,0,0.4);
     }
+
+    /* Clean Soft Cards */
     .card-modern {
       background: var(--bg-card);
       border: 1px solid var(--border-col);
-      border-radius: 20px;
+      border-radius: 22px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .kpi-mini {
       background: var(--bg-mini);
       border: 1px solid var(--border-col);
       border-radius: 14px;
-      padding: 9px 11px;
+      padding: 10px 12px;
     }
+
+    /* Clean Quick Action Dock (4 Tiles) */
+    .quick-dock {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .dock-item {
+      background: var(--bg-card); border: 1px solid var(--border-col);
+      border-radius: 18px; padding: 10px 4px; text-align: center;
+      box-shadow: var(--shadow-card); cursor: pointer; transition: transform 0.14s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-main);
+    }
+    .dock-item:active { transform: scale(0.95); }
+    .dock-ico {
+      width: 38px; height: 38px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; position: relative;
+    }
+    .dock-lbl { font-size: 10.5px; font-weight: 600; line-height: 1.15; }
+    .dock-dot {
+      position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px;
+      padding: 0 4px; border-radius: 99px; background: #ef4444; color: #fff;
+      font-size: 9.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Segmented Controls (iOS style) */
+    .seg-bar {
+      display: flex; gap: 4px; padding: 4px;
+      background: var(--bg-mini); border: 1px solid var(--border-col);
+      border-radius: 14px; margin-bottom: 12px;
+    }
+    .seg-btn {
+      flex: 1; border: none; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 600; padding: 7px 6px; border-radius: 10px;
+      transition: all 0.18s ease;
+    }
+    .seg-btn.active {
+      background: var(--bg-card); color: var(--accent);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] .seg-btn.active {
+      background: var(--accent); color: #fff;
+    }
+
+    /* Clean Collapsible Accordion (Settings & Bills) */
+    .acc-group {
+      background: var(--bg-card); border: 1px solid var(--border-col);
+      border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-card); margin-bottom: 12px;
+    }
+    .acc-item + .acc-item { border-top: 1px solid var(--border-col); }
+    .acc-head {
+      width: 100%; border: none; background: transparent; color: var(--text-main);
+      padding: 13px 15px; display: flex; align-items: center; justify-content: space-between;
+      text-align: left; cursor: pointer; transition: background 0.15s;
+    }
+    .acc-head:active { background: var(--bg-mini); }
+    .acc-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .acc-ico {
+      width: 34px; height: 34px; border-radius: 11px; background: var(--bg-mini);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+    }
+    .acc-title { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .acc-sub { font-size: 10.5px; color: var(--text-muted); }
+    .acc-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .acc-badge {
+      font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px;
+      background: var(--bg-mini); color: var(--text-muted); border: 1px solid var(--border-col);
+    }
+    .acc-badge-ok { background: rgba(16, 185, 129, 0.14); color: #059669; border-color: rgba(16, 185, 129, 0.25); }
+    [data-theme="dark"] .acc-badge-ok { color: #34d399; }
+    .acc-chev { font-size: 12px; color: var(--text-muted); transition: transform 0.2s ease; display: inline-block; }
+    .acc-chev.open { transform: rotate(90deg); }
+    .acc-body { padding: 4px 15px 15px; border-top: 1px dashed var(--border-col); }
+
+    /* Amount Hero Box on Add Tab */
+    .amount-hero-box {
+      background: var(--bg-mini); border: 1px solid var(--border-col);
+      border-radius: 20px; padding: 14px 14px 12px; margin-bottom: 12px; text-align: center;
+    }
+    .amount-hero-input {
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      text-align: center; font-size: 34px; font-weight: 700; color: var(--accent) !important;
+      padding: 2px 0; line-height: 1.15; width: 100%;
+    }
+    .amount-hero-input::placeholder { color: var(--text-muted); opacity: 0.45; }
+
+    /* Horizontal Scroll Strips */
+    .h-scroll {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+    .preset-chip {
+      font-size: 11.5px; border-radius: 99px; padding: 6px 12px; white-space: nowrap; flex-shrink: 0;
+      border: 1px solid var(--border-col); background: var(--bg-mini); color: var(--text-main); cursor: pointer;
+    }
+    .preset-chip:active { transform: scale(0.96); }
+    .amt-chip {
+      font-size: 11px; font-weight: 600; border-radius: 99px; padding: 4px 11px; white-space: nowrap;
+      border: 1px solid rgba(37, 99, 235, 0.22); background: var(--accent-soft); color: var(--accent); cursor: pointer;
+    }
+
+    /* Soft Subtle Rule Pill */
+    .rule-pill {
+      font-size: 11px; padding: 8px 12px; border-radius: 12px; margin-bottom: 10px;
+      border: 1px solid var(--border-col); background: var(--bg-mini); color: var(--text-main);
+    }
+
     .text-muted { color: var(--text-muted) !important; }
     .bg-light { background-color: var(--bg-mini) !important; }
     .form-control, .form-select {
-      background-color: var(--bg-input);
-      color: var(--text-main);
-      border-color: var(--border-col);
+      background-color: var(--bg-input); color: var(--text-main); border-color: var(--border-col);
+      border-radius: 12px;
     }
     .form-control:focus, .form-select:focus {
-      background-color: var(--bg-input);
-      color: var(--text-main);
+      background-color: var(--bg-input); color: var(--text-main);
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
     }
     [data-theme="dark"] .table { --bs-table-bg: transparent; --bs-table-color: var(--text-main); --bs-table-border-color: var(--border-col); }
-    [data-theme="dark"] .table-light { --bs-table-bg: #1e293b; --bs-table-color: #e2e8f0; }
+    [data-theme="dark"] .table-light { --bs-table-bg: #182235; --bs-table-color: #e2e8f0; }
     [data-theme="dark"] .list-group-item { background: transparent; color: var(--text-main); border-color: var(--border-col); }
     [data-theme="dark"] .modal-content { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-col); }
     [data-theme="dark"] .btn-close { filter: invert(1); }
     [data-theme="dark"] .btn-light, [data-theme="dark"] .bg-white { background-color: var(--bg-mini) !important; color: var(--text-main) !important; border-color: var(--border-col) !important; }
 
+    /* Sleek Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border-col);
-      display: flex; justify-content: space-around;
-      padding: 7px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
       z-index: 1000;
     }
     .nav-btn {
       border: none; background: none; color: var(--text-muted);
-      font-size: 11px; display: flex; flex-direction: column; align-items: center;
-      gap: 2px; padding: 4px 10px; border-radius: 12px; transition: all 0.16s;
+      font-size: 10.5px; display: flex; flex-direction: column; align-items: center;
+      gap: 2px; padding: 5px 12px; border-radius: 14px; transition: all 0.16s; min-width: 60px;
     }
-    .nav-btn.active { color: #3b82f6; background: rgba(59, 130, 246, 0.12); font-weight: 600; }
-    .nav-icon { font-size: 18px; }
-
-    .subtab-bar {
-      display: flex; gap: 5px; padding: 4px;
-      background: var(--bg-card); border: 1px solid var(--border-col);
-      border-radius: 14px; margin-bottom: 14px;
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .nav-icon { font-size: 18px; line-height: 1.1; }
+    .nav-btn-add .nav-icon {
+      width: 30px; height: 24px; border-radius: 99px; background: var(--accent); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
     }
-    .subtab-btn {
-      flex: 1; border: none; background: transparent; color: var(--text-muted);
-      font-size: 11.5px; font-weight: 600; padding: 8px 4px; border-radius: 10px; transition: all 0.18s;
-    }
-    .subtab-btn.active { background: #2563eb; color: #fff; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3); }
 
     .page-section { display: none; animation: fadeIn 0.18s ease; }
     .page-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .modal-bottom-sheet .modal-dialog {
       position: fixed; bottom: 0; left: 0; right: 0; margin: 0 auto;
@@ -159,42 +275,34 @@
     }
     .modal-bottom-sheet.show .modal-dialog { transform: translateY(0); }
     .modal-bottom-sheet .modal-content {
-      border-radius: 24px 24px 0 0;
-      padding-bottom: env(safe-area-inset-bottom, 8px);
+      border-radius: 26px 26px 0 0;
+      padding-bottom: env(safe-area-inset-bottom, 10px);
       max-height: 88vh; overflow-y: auto;
     }
-    .sheet-handle { width: 40px; height: 4px; background: #cbd5e1; border-radius: 99px; margin: 8px auto 2px; }
-
-    .preset-chip {
-      font-size: 11px; border-radius: 20px; padding: 5px 10px;
-      border: 1px solid var(--border-col); background: var(--bg-mini); color: var(--text-main); cursor: pointer;
-    }
-    .preset-chip:active { transform: scale(0.96); }
-    .amt-chip {
-      font-size: 11px; font-weight: 600; border-radius: 10px; padding: 4px 9px;
-      border: 1px solid rgba(59, 130, 246, 0.35); background: rgba(59, 130, 246, 0.08); color: #2563eb; cursor: pointer;
-    }
-    [data-theme="dark"] .amt-chip { color: #60a5fa; }
+    .sheet-handle { width: 38px; height: 4px; background: #cbd5e1; border-radius: 99px; margin: 10px auto 2px; }
 
     .badge-go { background: #dbeafe; color: #1e40af; }
     .badge-kratae { background: #fce7f3; color: #9d174d; }
     .badge-shared { background: #fef3c7; color: #92400e; }
-    .badge-savings { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .badge-cc { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
-    .badge-food { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
-    .badge-internal { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
-    .badge-prj { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+    .badge-savings { background: #dcfce7; color: #166534; }
+    .badge-cc { background: #fef9c3; color: #854d0e; }
+    .badge-food { background: #e0f2fe; color: #075985; }
+    .badge-internal { background: #e2e8f0; color: #334155; }
+    .badge-prj { background: #ede9fe; color: #5b21b6; }
     .due-badge-urgent { background: #fee2e2; color: #b91c1c; }
     .due-badge-soon { background: #fef3c7; color: #b45309; }
     .due-badge-ok { background: #e0f2fe; color: #0369a1; }
     .due-badge-paid { background: #dcfce7; color: #15803d; }
 
+    .empty-state { text-align: center; color: var(--text-muted); padding: 24px 12px; font-size: 12px; }
+    .section-kicker { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.02em; margin: 2px 4px 8px; }
+
     #syncPill {
-      display: none; align-items: center; gap: 5px;
-      background: rgba(255,255,255,0.2); border-radius: 99px; padding: 2px 8px; font-size: 10px;
+      display: none; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.18); border-radius: 99px; padding: 2px 7px; font-size: 10px;
     }
     #toastBox {
-      position: fixed; bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      position: fixed; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
       left: 50%; transform: translateX(-50%) translateY(24px);
       background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 14px;
       font-size: 12px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
@@ -205,17 +313,21 @@
     #toastBox.toast-ok { background: #059669; }
     #toastBox.toast-err { background: #dc2626; }
     #busyOverlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px);
       z-index: 2500; display: none; align-items: center; justify-content: center; flex-direction: column; color: #fff;
     }
     .hdr-icon-btn {
       width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 50%; background: rgba(255,255,255,0.2); color: #fff; border: none; font-size: 14px;
+      border-radius: 50%; background: rgba(255,255,255,0.15); color: #fff; border: none; font-size: 14px;
     }
     .hdr-icon-btn:active { transform: scale(0.92); }
     .profile-pill-btn {
-      border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.18);
-      color: #fff; font-size: 10px; border-radius: 99px; padding: 2px 9px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14);
+      color: #fff; font-size: 10.5px; font-weight: 500; border-radius: 99px; padding: 2px 9px; cursor: pointer;
+    }
+    .slim-chip {
+      background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(110, 231, 183, 0.32);
+      color: #fff; border-radius: 99px; padding: 2px 9px; font-size: 10.5px; font-weight: 600;
     }
   </style>
 </head>
@@ -230,557 +342,676 @@
   <!-- Toast Notification -->
   <div id="toastBox"></div>
 
-  <!-- Hero Header -->
-  <div class="hero-header mb-3">
-    <div class="container px-1" style="max-width:560px;">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-          <div class="d-flex align-items-center gap-1 mb-1 flex-wrap">
-            <span class="badge bg-white bg-opacity-25 text-white fw-normal" style="font-size:10px;">Wealth OS v2.3.2</span>
-            <button type="button" class="profile-pill-btn" id="hdrProfileBtn" onclick="toggleDeviceProfile()" title="แตะเพื่อสลับโปรไฟล์เครื่อง">💙 โก้</button>
-            <span id="syncPill"><span class="spinner-border spinner-border-sm" style="width:10px;height:10px;"></span></span>
+  <!-- Context-Aware Smart Hero Header -->
+  <div class="hero-header mb-3" id="mainHeroHeader">
+    <div class="container px-1" style="max-width:540px;">
+      <!-- Always-visible Sleek Top Bar -->
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="profile-pill-btn" id="hdrProfileBtn" onclick="toggleDeviceProfile()" title="แตะเพื่อสลับโปรไฟล์เครื่อง">💙 โก้</button>
+          <div class="lh-sm">
+            <div class="d-flex align-items-center gap-1">
+              <span class="fw-bold" style="font-size:14px;">รอบบิล <span id="uiCycle">-</span></span>
+              <span id="syncPill"><span class="spinner-border spinner-border-sm" style="width:9px;height:9px;"></span></span>
+            </div>
+            <div style="font-size:9.5px;" class="opacity-75">Wealth OS v2.4</div>
           </div>
-          <h5 class="mb-0 fw-bold">รอบบิล <span id="uiCycle">-</span></h5>
         </div>
         <div class="d-flex align-items-center gap-1">
-          <div class="text-end me-1">
-            <div style="font-size:10px;" class="opacity-75">หนี้รวม 5 ก้อน</div>
-            <div class="fs-6 fw-bold text-warning lh-1 money-val" id="uiTotalDebt">฿0</div>
-          </div>
+          <!-- Compact savings pill shown only on non-Dashboard tabs -->
+          <span id="slimTopMetrics" class="slim-chip d-none money-val me-1" onclick="goTab('tracking')" style="cursor:pointer;">💰 <span id="slimSavVal">฿0</span></span>
           <button class="hdr-icon-btn" onclick="togglePrivacyMode()" id="privacyBtn" title="ซ่อน/แสดงตัวเลข">👁️</button>
           <button class="hdr-icon-btn" onclick="loadData(true)" id="refreshBtn" title="รีซิงก์ข้อมูล">🔄</button>
           <button class="hdr-icon-btn" onclick="toggleTheme()" id="themeBtn" title="สลับ Dark Mode">🌙</button>
         </div>
       </div>
 
-      <!-- Current Remaining Savings Balance Pill (v2.3) -->
-      <div class="glass-pill mb-2 d-flex justify-content-between align-items-center" style="cursor:pointer;background:rgba(16,185,129,0.18);border-color:rgba(110,231,183,0.4);" onclick="goTab('tracking')" title="แตะเพื่อดูยอดเงินเก็บคงเหลือรายเดือน">
-        <div>
-          <div class="d-flex align-items-center gap-1">
-            <span style="font-size:11px;" class="opacity-90">💰 เงินเก็บ ณ ปัจจุบันคงเหลือ</span>
-            <span class="badge bg-white bg-opacity-25 text-white" id="uiSavReserveBadge" style="font-size:9px;">-</span>
+      <!-- Expanded Hero Cards (Visible cleanly ONLY on Dashboard tab) -->
+      <div id="heroCardsWrap" class="mt-3">
+        <!-- Main Balance Summary Card -->
+        <div class="glass-pill glass-savings mb-2" style="cursor:pointer;" onclick="goTab('tracking')" title="แตะเพื่อดูยอดเงินเก็บรายเดือน">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="d-flex align-items-center gap-1 flex-wrap">
+                <span style="font-size:11px;" class="opacity-90">เงินเก็บ ณ ปัจจุบันคงเหลือ</span>
+                <span class="badge bg-white bg-opacity-25 text-white" id="uiSavReserveBadge" style="font-size:9px;">-</span>
+              </div>
+              <div class="fs-3 fw-bold text-white lh-sm mt-1 money-val" id="uiCurrentSavings">฿0</div>
+            </div>
+            <div class="text-end">
+              <div style="font-size:10px;" class="opacity-75">หนี้รวม 5 ก้อน</div>
+              <div class="fw-bold text-warning small money-val" id="uiTotalDebt">฿0</div>
+              <div style="font-size:9.5px;" class="opacity-75 mt-1">แผน Forecast <strong class="money-val" id="uiCurrentForecastSav">-</strong> ›</div>
+            </div>
           </div>
-          <div class="fs-4 fw-bold text-white lh-sm mt-1 money-val" id="uiCurrentSavings">฿0</div>
         </div>
-        <div class="text-end">
-          <div style="font-size:10px;" class="opacity-75">ตามแผน Forecast รอบนี้</div>
-          <div class="fw-bold text-warning small money-val" id="uiCurrentForecastSav">-</div>
-          <div style="font-size:10px;" class="opacity-75">เลือกดูรายเดือน ›</div>
-        </div>
-      </div>
 
-      <div class="row g-2">
-        <div class="col-6">
-          <div class="glass-pill" id="goBudgetPill">
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="small opacity-75">💙 งบกิน โก้</span>
-              <span class="badge bg-white bg-opacity-25" style="font-size:10px;">เหลือ <span id="uiRemDaysGo">0</span> วัน</span>
+        <!-- Go & Kratae Daily Food Budget Pills -->
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="glass-pill" id="goBudgetPill">
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="font-size:11px;" class="opacity-90">💙 งบกิน โก้</span>
+                <span style="font-size:10px;" class="opacity-75"><span id="uiRemDaysGo">0</span> วัน</span>
+              </div>
+              <div class="d-flex align-items-baseline gap-1 mt-1">
+                <div class="fs-5 fw-bold text-info money-val" id="uiGoDailyRem">฿0</div>
+                <span id="uiGoAdjBadge" class="badge bg-success bg-opacity-75 d-none money-val" style="font-size:9px;"></span>
+              </div>
+              <div class="pace-track"><div class="pace-fill" id="goPaceBar" style="width:0%;background:#34d399;"></div><div class="pace-tick" id="goPaceTick" style="left:0%;"></div></div>
+              <div style="font-size:10px;" class="opacity-75">วันละ <strong class="money-val">฿<span id="uiGoPerDay">0</span></strong> • <span id="goPaceText">0%</span></div>
             </div>
-            <div class="d-flex align-items-baseline gap-1 mt-1"><div class="fs-5 fw-bold text-info money-val" id="uiGoDailyRem">฿0</div><span id="uiGoAdjBadge" class="badge bg-success bg-opacity-75 d-none money-val" style="font-size:9px;"></span></div>
-            <div class="pace-track"><div class="pace-fill" id="goPaceBar" style="width:0%;background:#34d399;"></div><div class="pace-tick" id="goPaceTick" style="left:0%;"></div></div>
-            <div style="font-size:10px;" class="opacity-75">วันละ <strong class="money-val">฿<span id="uiGoPerDay">0</span></strong> • <span id="goPaceText">0%</span></div>
           </div>
-        </div>
-        <div class="col-6">
-          <div class="glass-pill" id="krBudgetPill">
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="small opacity-75">🩷 งบกิน แต</span>
-              <span class="badge bg-white bg-opacity-25" style="font-size:10px;">เหลือ <span id="uiRemDaysKratae">0</span> วัน</span>
+          <div class="col-6">
+            <div class="glass-pill" id="krBudgetPill">
+              <div class="d-flex justify-content-between align-items-center">
+                <span style="font-size:11px;" class="opacity-90">🩷 งบกิน แต</span>
+                <span style="font-size:10px;" class="opacity-75"><span id="uiRemDaysKratae">0</span> วัน</span>
+              </div>
+              <div class="d-flex align-items-baseline gap-1 mt-1">
+                <div class="fs-5 fw-bold text-white money-val" id="uiKrataeDailyRem">฿0</div>
+                <span id="uiKrAdjBadge" class="badge bg-success bg-opacity-75 d-none money-val" style="font-size:9px;"></span>
+              </div>
+              <div class="pace-track"><div class="pace-fill" id="krPaceBar" style="width:0%;background:#34d399;"></div><div class="pace-tick" id="krPaceTick" style="left:0%;"></div></div>
+              <div style="font-size:10px;" class="opacity-75">วันละ <strong class="money-val">฿<span id="uiKrataePerDay">0</span></strong> • <span id="krPaceText">0%</span></div>
             </div>
-            <div class="d-flex align-items-baseline gap-1 mt-1"><div class="fs-5 fw-bold text-white money-val" id="uiKrataeDailyRem">฿0</div><span id="uiKrAdjBadge" class="badge bg-success bg-opacity-75 d-none money-val" style="font-size:9px;"></span></div>
-            <div class="pace-track"><div class="pace-fill" id="krPaceBar" style="width:0%;background:#34d399;"></div><div class="pace-tick" id="krPaceTick" style="left:0%;"></div></div>
-            <div style="font-size:10px;" class="opacity-75">วันละ <strong class="money-val">฿<span id="uiKrataePerDay">0</span></strong> • <span id="krPaceText">0%</span></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="container" style="max-width:560px;">
+  <div class="container" style="max-width:540px;">
 
-    <!-- Offline Queue Banner -->
-    <div id="offlineQueueBanner" class="alert alert-info d-none rounded-4 shadow-sm d-flex justify-content-between align-items-center py-2 px-3 mb-3">
-      <div style="font-size:12px;"><strong>📶 คิวออฟไลน์:</strong> มีรายการรอซิงก์ <span id="offlineQueueCount" class="fw-bold">0</span> รายการ</div>
-      <button class="btn btn-sm btn-info text-white fw-bold text-nowrap ms-2" onclick="flushOfflineQueue(true)">ซิงก์เลย</button>
+    <!-- System Status Banners (only appear when needed) -->
+    <div id="offlineQueueBanner" class="alert alert-info d-none rounded-4 shadow-sm d-flex justify-content-between align-items-center py-2 px-3 mb-2 border-0">
+      <div style="font-size:12px;"><strong>📶 คิวออฟไลน์:</strong> รอซิงก์ <span id="offlineQueueCount" class="fw-bold">0</span> รายการ</div>
+      <button class="btn btn-sm btn-info text-white fw-bold rounded-pill px-3 ms-2" onclick="flushOfflineQueue(true)">ซิงก์เลย</button>
+    </div>
+    <div id="setupApiBanner" class="alert alert-primary d-none rounded-4 shadow-sm d-flex justify-content-between align-items-center py-2 px-3 mb-2 border-0">
+      <div style="font-size:12px;"><strong>📲 เชื่อมต่อ Google Sheets</strong> เพื่อเริ่มใช้งาน</div>
+      <button class="btn btn-sm btn-primary fw-bold rounded-pill px-3 ms-2" onclick="openApiSetupSheet()">ตั้งค่า</button>
+    </div>
+    <div id="upgradeBanner" class="alert alert-warning d-none rounded-4 shadow-sm d-flex justify-content-between align-items-center py-2 px-3 mb-2 border-0">
+      <div style="font-size:12px;"><strong>⚡ อัปเกรดโครงสร้างชีท</strong> ให้รองรับฟีเจอร์ล่าสุด</div>
+      <button class="btn btn-sm btn-warning fw-bold rounded-pill px-3 ms-2" onclick="runSheetUpgrade()">อัปเกรด</button>
     </div>
 
-    <!-- API Setup Banner -->
-    <div id="setupApiBanner" class="alert alert-primary d-none rounded-4 shadow-sm d-flex justify-content-between align-items-center py-2 px-3 mb-3">
-      <div style="font-size:12px;"><strong>📲 เชื่อมต่อ Google Sheets:</strong> ใส่ Web App URL เพื่อเริ่มใช้งานบน iPhone</div>
-      <button class="btn btn-sm btn-primary fw-bold text-nowrap ms-2" onclick="openApiSetupSheet()">ตั้งค่าเลย</button>
-    </div>
-
-    <!-- Sheet Upgrade Banner -->
-    <div id="upgradeBanner" class="alert alert-warning d-none rounded-4 shadow-sm d-flex justify-content-between align-items-center py-2 px-3 mb-3">
-      <div style="font-size:12px;"><strong>⚡ อัปเกรดชีท v2.2:</strong> สร้างแท็บหมวดหมู่/งบ, พอร์ตสินทรัพย์ & ลดหย่อนภาษีอัตโนมัติ</div>
-      <button class="btn btn-sm btn-warning fw-bold text-nowrap ms-2" onclick="runSheetUpgrade()">อัปเกรดเลย</button>
-    </div>
-
-    <!-- ==================== TAB 1: DASHBOARD (3 SUB-TABS) ==================== -->
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
     <div id="tab-dashboard" class="page-section active">
-      <div class="subtab-bar">
-        <button class="subtab-btn active" id="sub-overview-btn" onclick="switchDashSub('overview')">📊 ภาพรวม</button>
-        <button class="subtab-btn" id="sub-sim-btn" onclick="switchDashSub('sim')">🧮 จำลองแผน</button>
-        <button class="subtab-btn" id="sub-wealth-btn" onclick="switchDashSub('wealth')">💎 ทรัพย์สิน/ภาษี</button>
+      <div class="seg-bar">
+        <button class="seg-btn active" id="sub-overview-btn" onclick="switchDashSub('overview')">ภาพรวม</button>
+        <button class="seg-btn" id="sub-sim-btn" onclick="switchDashSub('sim')">จำลองแผน</button>
+        <button class="seg-btn" id="sub-wealth-btn" onclick="switchDashSub('wealth')">ทรัพย์สิน·ภาษี</button>
       </div>
 
       <!-- SUB-TAB 1A: OVERVIEW -->
       <div id="dash-sub-overview">
-        <div class="row g-2 mb-3">
-          <div class="col-6"><button class="btn btn-primary w-100 rounded-4 py-2 fw-semibold shadow-sm" style="font-size:13px;" onclick="goTab('add')">➕ จดรายวัน</button></div>
-          <div class="col-6"><button class="btn btn-info text-white w-100 rounded-4 py-2 fw-semibold shadow-sm" style="font-size:13px;" onclick="triggerQuickSlipScan()">📷 สแกนสลิป AI</button></div>
-          <div class="col-6"><button class="btn bg-white border w-100 rounded-4 py-2 fw-semibold shadow-sm" style="font-size:12px;" onclick="goTab('bills')">🔔 บิลใกล้ครบ (<span id="urgentBillCount" class="text-danger">0</span>)</button></div>
-          <div class="col-6"><button class="btn bg-white border w-100 rounded-4 py-2 fw-semibold shadow-sm" style="font-size:12px;" onclick="openReconcileSheet()">⚖️ กระทบยอดบัญชี</button></div>
+        <!-- 4-Icon Quick Action Dock -->
+        <div class="quick-dock">
+          <div class="dock-item" onclick="goTab('add')">
+            <div class="dock-ico" style="background:rgba(37,99,235,0.12);color:#2563eb;">➕</div>
+            <div class="dock-lbl">จดรายวัน</div>
+          </div>
+          <div class="dock-item" onclick="triggerQuickSlipScan()">
+            <div class="dock-ico" style="background:rgba(14,165,233,0.13);color:#0284c7;">📷</div>
+            <div class="dock-lbl">สแกนสลิป</div>
+          </div>
+          <div class="dock-item" onclick="goTab('bills')">
+            <div class="dock-ico" style="background:rgba(245,158,11,0.14);color:#d97706;">🔔<span class="dock-dot" id="urgentBillCount">0</span></div>
+            <div class="dock-lbl">บิลใกล้ครบ</div>
+          </div>
+          <div class="dock-item" onclick="openReconcileSheet()">
+            <div class="dock-ico" style="background:rgba(16,185,129,0.13);color:#059669;">⚖️</div>
+            <div class="dock-lbl">กระทบยอด</div>
+          </div>
         </div>
 
-        <div class="card-modern p-3 border-start border-4 border-success">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <h6 class="fw-bold mb-0">💰 ยอดเงินออมสะสมรายปี (Forecast)</h6>
-            <select class="form-select form-select-sm fw-bold text-primary border-primary" id="yearSelect" style="width:118px;" onchange="renderSelectedYearKpis()"></select>
+        <!-- Clean Forecast Savings Card -->
+        <div class="card-modern p-3">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h6 class="fw-bold mb-0" style="font-size:14px;">แผนเงินออมระยะยาว</h6>
+              <div class="text-muted" style="font-size:11px;">🎯 ออมชนะหนี้: <strong class="text-success" id="uiCrossoverOverview">-</strong></div>
+            </div>
+            <select class="form-select form-select-sm fw-bold text-primary" id="yearSelect" style="width:116px;" onchange="renderSelectedYearKpis()"></select>
           </div>
           <div class="row g-2">
-            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:11px;">เงินสดออมสะสมปลายปี</div><div class="fw-bold text-success fs-6 money-val" id="yrCumSavings">฿0</div></div></div>
-            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:11px;">เงินออมสุทธิปีนี้</div><div class="fw-bold text-primary fs-6 money-val" id="yrNetCashflow">฿0</div></div></div>
-            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:11px;">หนี้คงเหลือปลายปี</div><div class="fw-bold text-danger small money-val" id="yrDebt">฿0</div></div></div>
-            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:11px;">ความมั่งคั่งรวม (อายุ <span id="yrAge">-</span>)</div><div class="fw-bold small money-val" id="yrNetWorth">฿0</div></div></div>
-          </div>
-          <div class="d-flex justify-content-between small pt-2 mt-2 border-top">
-            <span class="text-muted">🎯 ปีที่ออมชนะหนี้ (Crossover):</span>
-            <span class="fw-bold text-success" id="uiCrossoverOverview">-</span>
+            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:10.5px;">เงินออมสะสมปลายปี</div><div class="fw-bold text-success fs-6 mt-1 money-val" id="yrCumSavings">฿0</div></div></div>
+            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:10.5px;">เงินออมสุทธิปีนี้</div><div class="fw-bold text-primary fs-6 mt-1 money-val" id="yrNetCashflow">฿0</div></div></div>
+            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:10.5px;">หนี้คงเหลือปลายปี</div><div class="fw-bold text-danger small mt-1 money-val" id="yrDebt">฿0</div></div></div>
+            <div class="col-6"><div class="kpi-mini"><div class="text-muted" style="font-size:10.5px;">ความมั่งคั่ง (อายุ <span id="yrAge">-</span>)</div><div class="fw-bold small mt-1 money-val" id="yrNetWorth">฿0</div></div></div>
           </div>
         </div>
 
+        <!-- Unified Tabbed Chart Card (1 clean card instead of 2 tall charts) -->
         <div class="card-modern p-3">
-          <h6 class="fw-bold mb-2">🍩 สัดส่วนหนี้สินทั้ง 5 สัญญา</h6>
-          <div style="max-height:210px;" class="d-flex justify-content-center"><canvas id="debtDoughnutChart"></canvas></div>
-        </div>
-        <div class="card-modern p-3">
-          <h6 class="fw-bold mb-2">📈 รายรับ vs รายจ่ายจริง (8 รอบบิลล่าสุด)</h6>
-          <canvas id="forecastChart" height="180"></canvas>
+          <div class="seg-bar mb-3">
+            <button type="button" class="seg-btn active" id="chartTabDebt" onclick="switchOverviewChart('debt')">🍩 สัดส่วนหนี้ 5 ก้อน</button>
+            <button type="button" class="seg-btn" id="chartTabFlow" onclick="switchOverviewChart('flow')">📈 รายรับ vs รายจ่าย</button>
+          </div>
+          <div id="chartWrapDebt" style="max-height:215px;" class="d-flex justify-content-center">
+            <canvas id="debtDoughnutChart"></canvas>
+          </div>
+          <div id="chartWrapFlow" class="d-none">
+            <canvas id="forecastChart" height="185"></canvas>
+          </div>
         </div>
       </div>
 
       <!-- SUB-TAB 1B: SIMULATOR -->
       <div id="dash-sub-sim" class="d-none">
-        <div class="card-modern p-3 border-start border-4 border-info">
+        <!-- Auto-Sweep -->
+        <div class="card-modern p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-bold small">⚡ โป๊ะหนี้อัตโนมัติ (Debt Avalanche)</div>
+              <div class="text-muted" style="font-size:11px;">กันสำรอง ฿<span id="uiReserve">50,000</span> • ออมชนะหนี้ <strong class="text-success" id="uiCrossover">-</strong></div>
+            </div>
+            <div class="form-check form-switch m-0">
+              <input class="form-check-input" type="checkbox" id="autoSweepSwitch" style="width:3em;height:1.5em;cursor:pointer;" onchange="onToggleSweep(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Investment DCA -->
+        <div class="card-modern p-3">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <h6 class="fw-bold mb-0">📈 โหมดการลงทุน (Investment DCA)</h6>
-            <span class="badge bg-secondary" id="invStatusBadge">โหมดทดลอง</span>
+            <h6 class="fw-bold mb-0" style="font-size:14px;">📈 จำลองลงทุนรายเดือน (DCA)</h6>
+            <span class="badge bg-secondary" id="invStatusBadge" style="font-size:10px;">โหมดทดลอง</span>
           </div>
           <div class="row g-2 mb-2">
-            <div class="col-4"><label class="text-muted d-block" style="font-size:10px;">ลงทุน/เดือน (฿)</label><input type="number" step="500" min="0" id="invMonthlyInput" class="form-control form-control-sm fw-bold text-primary" value="0" oninput="previewInvestmentReturn()"></div>
-            <div class="col-4"><label class="text-muted d-block" style="font-size:10px;">ผลตอบแทน (%/ปี)</label><input type="number" step="0.5" min="0" max="50" id="invReturnInput" class="form-control form-control-sm fw-bold text-success text-center" value="7" oninput="previewInvestmentReturn()"></div>
+            <div class="col-4"><label class="text-muted d-block" style="font-size:10px;">ลงทุน/เดือน</label><input type="number" step="500" min="0" id="invMonthlyInput" class="form-control form-control-sm fw-bold text-primary" value="0" oninput="previewInvestmentReturn()"></div>
+            <div class="col-4"><label class="text-muted d-block" style="font-size:10px;">ผลตอบแทน %/ปี</label><input type="number" step="0.5" min="0" max="50" id="invReturnInput" class="form-control form-control-sm fw-bold text-success text-center" value="7" oninput="previewInvestmentReturn()"></div>
             <div class="col-4"><label class="text-muted d-block" style="font-size:10px;">ปีเริ่มลงทุน</label><input type="number" min="2027" max="2060" id="invStartYearInput" class="form-control form-control-sm fw-bold text-center" value="2027" oninput="previewInvestmentReturn()"></div>
           </div>
           <div class="row g-2 mb-2">
-            <div class="col-4"><div class="kpi-mini text-center py-1 px-1"><div class="text-muted" style="font-size:10px;">เงินต้น (<span class="invYearLabel">2027</span>)</div><div class="fw-bold money-val" style="font-size:12px;" id="invPrincipalVal">฿0</div></div></div>
-            <div class="col-4"><div class="kpi-mini text-center py-1 px-1"><div class="text-muted" style="font-size:10px;">กำไรสะสม</div><div class="fw-bold text-success money-val" style="font-size:12px;" id="invGainVal">+฿0</div></div></div>
-            <div class="col-4"><div class="kpi-mini text-center py-1 px-1 border-info"><div class="text-muted" style="font-size:10px;">มูลค่าพอร์ต</div><div class="fw-bold text-primary money-val" style="font-size:12px;" id="invPortfolioVal">฿0</div></div></div>
+            <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">เงินต้น (<span class="invYearLabel">2027</span>)</div><div class="fw-bold money-val" style="font-size:12px;" id="invPrincipalVal">฿0</div></div></div>
+            <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">กำไรสะสม</div><div class="fw-bold text-success money-val" style="font-size:12px;" id="invGainVal">+฿0</div></div></div>
+            <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">มูลค่าพอร์ต</div><div class="fw-bold text-primary money-val" style="font-size:12px;" id="invPortfolioVal">฿0</div></div></div>
           </div>
-          <div class="text-muted mb-2" style="font-size:10px;">* กันเงินสดไม่ให้ต่ำกว่าสำรองฉุกเฉิน ฿<span id="uiReserveInv">50,000</span> อัตโนมัติ</div>
+          <div class="text-muted mb-2" style="font-size:10px;">* กันเงินสำรองฉุกเฉินขั้นต่ำ ฿<span id="uiReserveInv">50,000</span> อัตโนมัติ</div>
           <div class="d-flex gap-2">
-            <button class="btn btn-info btn-sm text-white flex-fill fw-bold py-2 rounded-3" onclick="applyInvestmentPlan()">🚀 Apply to Forecast Plan</button>
-            <button class="btn btn-outline-danger btn-sm fw-semibold py-2 px-3 rounded-3" id="btnCancelInv" onclick="cancelInvestmentPlan()">✕ ยกเลิก</button>
+            <button class="btn btn-primary btn-sm flex-fill fw-semibold py-2 rounded-3" onclick="applyInvestmentPlan()">Apply เข้าแผน Forecast</button>
+            <button class="btn btn-light border btn-sm text-danger fw-semibold py-2 px-3 rounded-3" id="btnCancelInv" onclick="cancelInvestmentPlan()">ยกเลิก</button>
           </div>
         </div>
 
-        <div class="card-modern p-3 border-start border-4 border-primary">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <div>
-              <div class="fw-bold small">⚡ โหมดโป๊ะหนี้อัตโนมัติ (Debt Avalanche)</div>
-              <div class="text-muted" style="font-size:11px;">กันสำรอง ฿<span id="uiReserve">50,000</span> แล้วโป๊ะดอกสูงสุดก่อน</div>
-            </div>
-            <div class="form-check form-switch m-0">
-              <input class="form-check-input" type="checkbox" id="autoSweepSwitch" style="width:3.1em;height:1.55em;cursor:pointer;" onchange="onToggleSweep(this)">
-            </div>
-          </div>
-          <div class="d-flex justify-content-between small pt-2 border-top">
-            <span class="text-muted">🎯 ปีที่ออมชนะหนี้ (Crossover):</span>
-            <span class="fw-bold text-success" id="uiCrossover">-</span>
-          </div>
-        </div>
-
+        <!-- 5 Loans Extra Payoff -->
         <div class="card-modern p-3">
-          <h6 class="fw-bold mb-1">🏦 สินเชื่อ 5 ก้อน & ทดลองโป๊ะเพิ่ม</h6>
-          <p class="text-muted mb-2" style="font-size:11px;">เชื่อมตรงผ่าน Settings ไม่ทับสูตร Auto-Sweep</p>
+          <h6 class="fw-bold mb-1" style="font-size:14px;">🏦 สินเชื่อ 5 ก้อน & ทดลองโป๊ะเพิ่ม</h6>
+          <p class="text-muted mb-2" style="font-size:11px;">กรอกยอดโป๊ะเพิ่มรายเดือนเพื่อดูผลลัพธ์ใน Forecast</p>
           <div id="loansContainer" class="d-flex flex-column gap-2 mb-3"></div>
           <div class="d-flex gap-2">
-            <button class="btn btn-primary btn-sm flex-fill fw-bold py-2 rounded-3" onclick="submitExtraPayments()">🚀 Apply to Forecast</button>
-            <button class="btn btn-outline-secondary btn-sm fw-semibold py-2 px-3 rounded-3" id="btnUndoExtra" onclick="undoExtraPayments()" disabled>↩️ Undo</button>
+            <button class="btn btn-primary btn-sm flex-fill fw-semibold py-2 rounded-3" onclick="submitExtraPayments()">Apply ยอดโป๊ะเพิ่ม</button>
+            <button class="btn btn-light border btn-sm fw-semibold py-2 px-3 rounded-3" id="btnUndoExtra" onclick="undoExtraPayments()" disabled>↩️ Undo</button>
           </div>
         </div>
       </div>
 
-      <!-- SUB-TAB 1C: ACTUAL NET WORTH PORTFOLIO & THAI TAX TRACKER (v2.2) -->
+      <!-- SUB-TAB 1C: WEALTH & TAX (2 Clean Sub-panels) -->
       <div id="dash-sub-wealth" class="d-none">
-        <!-- Real-Time Actual Net Worth -->
-        <div class="card-modern p-3 border-start border-4 border-success">
-          <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="seg-bar">
+          <button type="button" class="seg-btn active" id="wealthTabAssets" onclick="switchWealthSub('assets')">💎 พอร์ตทรัพย์สิน</button>
+          <button type="button" class="seg-btn" id="wealthTabTax" onclick="switchWealthSub('tax')">🧾 ลดหย่อนภาษี</button>
+        </div>
+
+        <!-- Panel 1: Assets -->
+        <div id="wealthPanelAssets" class="card-modern p-3">
+          <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h6 class="fw-bold mb-0">💎 พอร์ตทรัพย์สินจริง (Actual Net Worth)</h6>
-              <div class="text-muted" style="font-size:10px;">สินทรัพย์จริงทุกบัญชี − หนี้สินจริง 5 ก้อน</div>
+              <h6 class="fw-bold mb-0" style="font-size:14px;">ความมั่งคั่งสุทธิจริง</h6>
+              <div class="text-muted" style="font-size:10.5px;">สินทรัพย์จริงทุกบัญชี − หนี้สิน 5 ก้อน</div>
             </div>
-            <button class="btn btn-sm btn-outline-success py-0 px-2" style="font-size:11px;" onclick="openAssetModal()">+ เพิ่มสินทรัพย์</button>
+            <button class="btn btn-sm btn-primary rounded-pill px-3" style="font-size:11px;" onclick="openAssetModal()">+ เพิ่ม</button>
           </div>
-          <div class="row g-2 mb-2">
-            <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">สินทรัพย์รวม</div><div class="fw-bold text-success money-val" style="font-size:12px;" id="nwTotalAssets">฿0</div></div></div>
-            <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">หนี้สินรวม</div><div class="fw-bold text-danger money-val" style="font-size:12px;" id="nwTotalDebt">฿0</div></div></div>
-            <div class="col-4"><div class="kpi-mini text-center py-1 border-primary"><div class="text-muted" style="font-size:10px;">Net Worth จริง</div><div class="fw-bold text-primary money-val" style="font-size:12px;" id="nwActualVal">฿0</div></div></div>
+          <div class="row g-2 mb-3">
+            <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">สินทรัพย์</div><div class="fw-bold text-success money-val" style="font-size:12px;" id="nwTotalAssets">฿0</div></div></div>
+            <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">หนี้สิน</div><div class="fw-bold text-danger money-val" style="font-size:12px;" id="nwTotalDebt">฿0</div></div></div>
+            <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">Net Worth</div><div class="fw-bold text-primary money-val" style="font-size:12px;" id="nwActualVal">฿0</div></div></div>
           </div>
           <div id="assetsPortfolioList" class="d-flex flex-column gap-2"></div>
         </div>
 
-        <!-- Thai Tax Deduction Tracker -->
-        <div class="card-modern p-3 border-start border-4" style="border-color:#4f46e5 !important;">
+        <!-- Panel 2: Thai Tax Tracker -->
+        <div id="wealthPanelTax" class="card-modern p-3 d-none">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <div>
-              <h6 class="fw-bold mb-0">🧾 ติดตามลดหย่อนภาษีประจำปี</h6>
-              <div class="text-muted" style="font-size:10px;">เทียบเพดานสิทธิ์ & ประเมินภาษีที่ประหยัดได้</div>
+              <h6 class="fw-bold mb-0" style="font-size:14px;">ลดหย่อนภาษีประจำปี</h6>
+              <div class="text-muted" style="font-size:10.5px;">เทียบเพดานสิทธิ์ & ภาษีที่ประหยัดได้</div>
             </div>
             <div class="d-flex gap-1">
-              <select id="taxYearSelect" class="form-select form-select-sm py-0 px-2 fw-bold" style="width:76px;font-size:11px;" onchange="renderTaxTracker()"></select>
-              <button class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:11px;" onclick="openTaxModal()">+ เพิ่ม</button>
+              <select id="taxYearSelect" class="form-select form-select-sm py-0 px-2 fw-bold" style="width:74px;font-size:11px;" onchange="renderTaxTracker()"></select>
+              <button class="btn btn-sm btn-primary rounded-pill px-3" style="font-size:11px;" onclick="openTaxModal()">+ เพิ่ม</button>
             </div>
           </div>
 
-          <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
             <div class="btn-group btn-group-sm flex-fill">
               <input type="radio" class="btn-check" name="taxOwnerTab" id="taxTabGo" value="Go" checked onchange="renderTaxTracker()">
               <label class="btn btn-outline-primary" for="taxTabGo">💙 โก้</label>
               <input type="radio" class="btn-check" name="taxOwnerTab" id="taxTabKratae" value="Kratae" onchange="renderTaxTracker()">
               <label class="btn btn-outline-danger" for="taxTabKratae">🩷 แต</label>
             </div>
-            <select id="taxBracketSelect" class="form-select form-select-sm" style="width:125px;font-size:11px;" onchange="renderTaxTracker()">
-              <option value="5">ฐานภาษี 5%</option>
-              <option value="10">ฐานภาษี 10%</option>
-              <option value="15" selected>ฐานภาษี 15%</option>
-              <option value="20">ฐานภาษี 20%</option>
-              <option value="25">ฐานภาษี 25%</option>
-              <option value="30">ฐานภาษี 30%</option>
-              <option value="35">ฐานภาษี 35%</option>
+            <select id="taxBracketSelect" class="form-select form-select-sm" style="width:120px;font-size:11px;" onchange="renderTaxTracker()">
+              <option value="5">ฐานภาษี 5%</option><option value="10">ฐานภาษี 10%</option>
+              <option value="15" selected>ฐานภาษี 15%</option><option value="20">ฐานภาษี 20%</option>
+              <option value="25">ฐานภาษี 25%</option><option value="30">ฐานภาษี 30%</option><option value="35">ฐานภาษี 35%</option>
             </select>
           </div>
 
           <div class="row g-2 mb-2">
-            <div class="col-6"><div class="kpi-mini py-1 px-2"><div class="text-muted" style="font-size:10px;">รวมสิทธิ์ลดหย่อนสะสม</div><div class="fw-bold text-primary fs-6 money-val" id="taxTotalDeduction">฿0</div></div></div>
-            <div class="col-6"><div class="kpi-mini py-1 px-2 border-success"><div class="text-muted" style="font-size:10px;">ประหยัดภาษีโดยประมาณ</div><div class="fw-bold text-success fs-6 money-val" id="taxEstSavings">฿0</div></div></div>
+            <div class="col-6"><div class="kpi-mini py-2 px-2"><div class="text-muted" style="font-size:10px;">ลดหย่อนสะสม</div><div class="fw-bold text-primary fs-6 money-val" id="taxTotalDeduction">฿0</div></div></div>
+            <div class="col-6"><div class="kpi-mini py-2 px-2"><div class="text-muted" style="font-size:10px;">ประหยัดภาษีประมาณ</div><div class="fw-bold text-success fs-6 money-val" id="taxEstSavings">฿0</div></div></div>
           </div>
 
           <div class="mb-2 text-end">
-            <button type="button" class="btn btn-sm btn-light border text-primary py-0 px-2" style="font-size:11px;" onclick="syncHomeLoanInterest()">🏠 ดึงดอกเบี้ยบ้านจากชีท Home_Loan</button>
+            <button type="button" class="btn btn-sm btn-light border text-primary rounded-pill px-3 py-1" style="font-size:11px;" onclick="syncHomeLoanInterest()">🏠 ดึงดอกเบี้ยบ้านอัตโนมัติ</button>
           </div>
           <div id="taxDeductionsList" class="d-flex flex-column gap-2"></div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== TAB 2: ADD TRANSACTION + TRANSFER + CROSS-PAYER + SPLIT ==================== -->
+    <!-- ==================== TAB 2: ADD TRANSACTION (AMOUNT-FIRST & CLEAN) ==================== -->
     <div id="tab-add" class="page-section">
+      <!-- Sleek 1-Row AI Assist Bar + Horizontal Quick Presets -->
       <div class="card-modern p-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0">⚡ จดด่วน & ผู้ช่วย AI</h6>
-          <label class="btn btn-sm btn-info text-white fw-semibold rounded-pill px-3 mb-0" style="font-size:11px;cursor:pointer;">
-            📷 สแกนสลิป AI
+        <div class="d-flex gap-2 align-items-center mb-2">
+          <label class="btn btn-sm btn-light border d-inline-flex align-items-center justify-content-center rounded-3 mb-0 flex-shrink-0" style="width:38px;height:36px;cursor:pointer;" title="สแกนสลิป AI">
+            📷
             <input type="file" id="aiSlipInput" accept="image/*" class="d-none" onchange="handleAiSlipSelected(this)">
           </label>
+          <input type="text" id="aiQuickText" class="form-control form-control-sm" style="height:36px;" placeholder="🗣️ พิมพ์หรือกดไมค์ เช่น กาแฟ 65, โอนเติมกิน 500">
+          <button type="button" class="btn btn-sm btn-primary rounded-3 fw-semibold px-3 flex-shrink-0" style="height:36px;font-size:12px;" onclick="submitAiQuickText()">✨ AI</button>
         </div>
 
-        <div class="input-group input-group-sm mb-2">
-          <input type="text" id="aiQuickText" class="form-control rounded-start-3" placeholder="🗣️ พิมพ์/กดไมค์ เช่น กาแฟ 65, โก้จ่ายแทนแต 350, ของบ้าน 1200 หาร 60/40">
-          <button type="button" class="btn btn-outline-primary fw-semibold rounded-end-3" onclick="submitAiQuickText()">✨ AI กรอก</button>
+        <div id="slipPreviewBar" class="alert alert-success py-1 px-3 mb-2 d-none d-flex justify-content-between align-items-center rounded-3 border-0" style="font-size:11px;">
+          <span>🧾 แนบรูปสลิปพร้อมอัปโหลดแล้ว</span>
+          <button type="button" class="btn btn-link btn-sm text-danger p-0 text-decoration-none" onclick="clearPendingSlip()">ลบ</button>
         </div>
 
-        <div id="slipPreviewBar" class="alert alert-success py-1 px-2 mb-2 d-none d-flex justify-content-between align-items-center rounded-3" style="font-size:11px;">
-          <span>🧾 แนบรูปสลิปพร้อมอัปโหลดลง Drive แล้ว</span>
-          <button type="button" class="btn btn-link btn-sm text-danger p-0 text-decoration-none" onclick="clearPendingSlip()">ลบสลิป</button>
-        </div>
+        <div id="quickPresetsContainer" class="h-scroll"></div>
+      </div>
 
-        <!-- Dynamic Quick-Add Presets -->
-        <div id="quickPresetsContainer" class="d-flex flex-wrap gap-1 mb-3"></div>
-
-        <form id="txForm" onsubmit="submitTx(event)" class="pt-2 border-top">
+      <!-- Main Clean Form Card -->
+      <div class="card-modern p-3">
+        <form id="txForm" onsubmit="submitTx(event)">
+          <!-- Clean 4-way Type Switcher -->
           <div class="btn-group w-100 mb-3">
             <input type="radio" class="btn-check" name="txType" id="typeDaily" value="รายจ่ายรายวัน" checked onchange="onPaymentRuleChange()">
-            <label class="btn btn-outline-danger btn-sm py-2 px-1" style="font-size:11px;" for="typeDaily">รายจ่าย</label>
+            <label class="btn btn-outline-danger btn-sm py-2 px-1" style="font-size:11.5px;" for="typeDaily">รายจ่าย</label>
             <input type="radio" class="btn-check" name="txType" id="typeFixed" value="รายจ่ายประจำ/หนี้" onchange="onPaymentRuleChange()">
-            <label class="btn btn-outline-warning btn-sm py-2 px-1" style="font-size:11px;" for="typeFixed">บิล/หนี้</label>
+            <label class="btn btn-outline-warning btn-sm py-2 px-1" style="font-size:11.5px;" for="typeFixed">บิล/หนี้</label>
             <input type="radio" class="btn-check" name="txType" id="typeIncome" value="รายรับ" onchange="onPaymentRuleChange()">
-            <label class="btn btn-outline-success btn-sm py-2 px-1" style="font-size:11px;" for="typeIncome">รายรับ</label>
+            <label class="btn btn-outline-success btn-sm py-2 px-1" style="font-size:11.5px;" for="typeIncome">รายรับ</label>
             <input type="radio" class="btn-check" name="txType" id="typeTransfer" value="โอนระหว่างบัญชี" onchange="onPaymentRuleChange()">
-            <label class="btn btn-outline-secondary btn-sm py-2 px-1" style="font-size:11px;" for="typeTransfer">🔁 โอนบัญชี</label>
+            <label class="btn btn-outline-secondary btn-sm py-2 px-1" style="font-size:11.5px;" for="typeTransfer">🔁 โอนบัญชี</label>
           </div>
 
+          <!-- Hero Amount Input -->
+          <div class="amount-hero-box">
+            <div class="text-muted" style="font-size:11px;" id="amountLabel">จำนวนเงิน (บาท)</div>
+            <input type="number" step="0.01" inputmode="decimal" class="amount-hero-input money-val" id="txAmount" placeholder="0.00" required>
+            <div class="d-flex justify-content-center gap-1 mt-2 flex-wrap">
+              <button type="button" class="amt-chip" onclick="addQuickAmt(50)">+50</button>
+              <button type="button" class="amt-chip" onclick="addQuickAmt(100)">+100</button>
+              <button type="button" class="amt-chip" onclick="addQuickAmt(500)">+500</button>
+              <button type="button" class="amt-chip" onclick="addQuickAmt(1000)">+1,000</button>
+              <button type="button" class="amt-chip text-danger border-danger bg-transparent" onclick="document.getElementById('txAmount').value=''">ล้าง</button>
+            </div>
+          </div>
+
+          <!-- Essential 2x2 Fields -->
           <div class="row g-2 mb-2">
-            <div class="col-6"><label class="form-label small text-muted mb-1">วันที่</label><input type="date" class="form-control rounded-3" id="txDate" required></div>
-            <div class="col-6"><label class="form-label small text-muted mb-1">ผู้รับผิดชอบ (เจ้าของรายการ)</label>
-              <select class="form-select rounded-3" id="txOwner" onchange="onOwnerChange(true)">
-                <option value="Go">Go (โก้)</option><option value="Kratae">Kratae (แต)</option><option value="Shared">Shared (ส่วนกลาง)</option>
+            <div class="col-6"><label class="form-label small text-muted mb-1">วันที่</label><input type="date" class="form-control form-control-sm" id="txDate" required></div>
+            <div class="col-6"><label class="form-label small text-muted mb-1">ของใคร</label>
+              <select class="form-select form-select-sm" id="txOwner" onchange="onOwnerChange(true)">
+                <option value="Go">💙 โก้ (Go)</option><option value="Kratae">🩷 แต (Kratae)</option><option value="Shared">🤝 ส่วนกลาง (Shared)</option>
               </select>
             </div>
-          </div>
-
-          <!-- Cross-Payer & Custom Split Box -->
-          <div class="p-2 bg-light border rounded-3 mb-2" id="payerSplitBox">
-            <div class="row g-2 align-items-center">
-              <div class="col-6" id="paidByCol">
-                <label class="text-muted d-block" style="font-size:10px;">💳 ใครเป็นคนจ่ายเงินจริง?</label>
-                <select class="form-select form-select-sm rounded-3" id="txPaidBy" onchange="updateCrossPayerHint()">
-                  <option value="Go">💙 โก้ (Go) จ่าย</option><option value="Kratae">🩷 แต (Kratae) จ่าย</option>
-                </select>
-              </div>
-              <div class="col-6 d-none" id="splitRatioCol">
-                <label class="text-muted d-block" style="font-size:10px;">⚖️ สัดส่วนโก้ % (แต <span id="splitKrLabel">50</span>%)</label>
-                <input type="number" min="0" max="100" step="5" id="txSplitGoPct" class="form-control form-control-sm text-center fw-bold" value="50" oninput="onSplitGoInput()">
-              </div>
-            </div>
-            <div class="d-flex gap-1 mt-1 d-none" id="splitQuickChips">
-              <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(50)">50/50</button>
-              <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(60)">60/40</button>
-              <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(70)">70/30</button>
-              <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(40)">40/60</button>
-            </div>
-            <div class="text-warning fw-semibold mt-1 d-none" id="crossPayerHint" style="font-size:10px;"></div>
           </div>
 
           <div class="row g-2 mb-2">
             <div class="col-6" id="txCategoryCol">
               <label class="form-label small text-muted mb-1">หมวดหมู่</label>
-              <select class="form-select rounded-3" id="txCategory"></select>
+              <select class="form-select form-select-sm" id="txCategory"></select>
             </div>
             <div class="col-6" id="txAccountCol">
-              <label class="form-label small text-muted mb-1" id="txAccountLabel">ช่องทางการชำระ</label>
-              <select class="form-select rounded-3 fw-semibold" id="txAccount" onchange="onPaymentRuleChange()"></select>
+              <label class="form-label small text-muted mb-1" id="txAccountLabel">ช่องทางชำระ</label>
+              <select class="form-select form-select-sm fw-semibold" id="txAccount" onchange="onPaymentRuleChange()"></select>
             </div>
             <div class="col-6 d-none" id="txTransferToCol">
               <div class="d-flex justify-content-between align-items-center mb-1">
                 <label class="form-label small text-primary fw-semibold mb-0">โอนเข้าบัญชี</label>
-                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2" style="font-size:10px;" onclick="swapTransferAccounts()">⇄ สลับ</button>
+                <button type="button" class="btn btn-xs btn-light border py-0 px-2 rounded-pill" style="font-size:10px;" onclick="swapTransferAccounts()">⇄ สลับ</button>
               </div>
-              <select class="form-select rounded-3 fw-semibold border-primary" id="txTransferTo" onchange="onPaymentRuleChange()"></select>
+              <select class="form-select form-select-sm fw-semibold border-primary" id="txTransferTo" onchange="onPaymentRuleChange()"></select>
             </div>
           </div>
 
-          <div class="alert py-2 px-3 mb-2 rounded-3" id="accountRuleNotice" style="font-size:11px;"></div>
+          <!-- Clean 1-line Rule Hint -->
+          <div class="rule-pill" id="accountRuleNotice"></div>
 
-          <div class="mb-2">
-            <label class="form-label small text-muted mb-1" id="amountLabel">จำนวนเงิน (บาท)</label>
-            <input type="number" step="0.01" inputmode="decimal" class="form-control form-control-lg fw-bold text-primary rounded-3" id="txAmount" placeholder="0.00" required>
-            <div class="d-flex gap-1 mt-1">
-              <button type="button" class="amt-chip" onclick="addQuickAmt(50)">+50</button>
-              <button type="button" class="amt-chip" onclick="addQuickAmt(100)">+100</button>
-              <button type="button" class="amt-chip" onclick="addQuickAmt(500)">+500</button>
-              <button type="button" class="amt-chip" onclick="addQuickAmt(1000)">+1,000</button>
-              <button type="button" class="amt-chip text-danger border-danger ms-auto" onclick="document.getElementById('txAmount').value=''">ล้าง</button>
+          <!-- Note Input -->
+          <div class="mb-2" id="txNoteCol">
+            <input type="text" class="form-control form-control-sm" id="txNote" placeholder="📝 บันทึกช่วยจำ (ร้านค้า / รายละเอียด)">
+          </div>
+
+          <!-- Progressive Disclosure: Advanced Options (Cross-Payer, Split%, Installments, Project) -->
+          <div class="mb-3">
+            <button type="button" class="btn btn-light border w-100 d-flex justify-content-between align-items-center py-2 px-3 rounded-3" style="font-size:11.5px;" onclick="toggleAddAdvanced()">
+              <span>⚙️ ตัวเลือกเพิ่มเติม</span>
+              <span class="d-flex align-items-center gap-2"><span id="addAdvSummary" class="text-muted" style="font-size:10.5px;">จ่ายแทน • ผ่อน • โปรเจกต์</span><span class="acc-chev" id="chev-addAdv">›</span></span>
+            </button>
+
+            <div id="addAdvancedPanel" class="d-none mt-2 p-2 bg-light rounded-3 border">
+              <!-- Cross-Payer & Custom Split Box -->
+              <div class="mb-2" id="payerSplitBox">
+                <div class="row g-2 align-items-center">
+                  <div class="col-6" id="paidByCol">
+                    <label class="text-muted d-block" style="font-size:10px;">💳 ใครจ่ายเงินจริง?</label>
+                    <select class="form-select form-select-sm" id="txPaidBy" onchange="updateCrossPayerHint();updateAddAdvancedBadge();">
+                      <option value="Go">💙 โก้ (Go) จ่าย</option><option value="Kratae">🩷 แต (Kratae) จ่าย</option>
+                    </select>
+                  </div>
+                  <div class="col-6 d-none" id="splitRatioCol">
+                    <label class="text-muted d-block" style="font-size:10px;">⚖️ สัดส่วนโก้ % (แต <span id="splitKrLabel">50</span>%)</label>
+                    <input type="number" min="0" max="100" step="5" id="txSplitGoPct" class="form-control form-control-sm text-center fw-bold" value="50" oninput="onSplitGoInput();updateAddAdvancedBadge();">
+                  </div>
+                </div>
+                <div class="d-flex gap-1 mt-1 d-none" id="splitQuickChips">
+                  <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(50);updateAddAdvancedBadge();">50/50</button>
+                  <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(60);updateAddAdvancedBadge();">60/40</button>
+                  <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(70);updateAddAdvancedBadge();">70/30</button>
+                  <button type="button" class="amt-chip py-0 px-2" style="font-size:10px;" onclick="setSplitPct(40);updateAddAdvancedBadge();">40/60</button>
+                </div>
+                <div class="text-warning fw-semibold mt-1 d-none" id="crossPayerHint" style="font-size:10px;"></div>
+              </div>
+
+              <!-- Installments Box -->
+              <div class="mb-2 d-none" id="installmentBox">
+                <div class="row g-2">
+                  <div class="col-6"><label class="text-muted d-block" style="font-size:10px;">📦 รูปแบบการหักยอด</label>
+                    <select class="form-select form-select-sm" id="txFreqMode" onchange="onFreqModeChange();updateAddAdvancedBadge();">
+                      <option value="once">รายครั้ง (ครั้งเดียว)</option><option value="monthly">รายเดือน (ผ่อน/ต่อเนื่อง)</option>
+                    </select>
+                  </div>
+                  <div class="col-6 d-none" id="monthsCountCol"><label class="text-muted d-block" style="font-size:10px;">จำนวนงวด (เดือน)</label>
+                    <input type="number" min="2" max="60" class="form-control form-control-sm fw-bold text-center" id="txInstallments" value="3" oninput="updateAddAdvancedBadge()">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project -->
+              <div id="txProjectCol">
+                <label class="text-muted d-block" style="font-size:10px;">🎯 ผูกเข้าโปรเจกต์พิเศษ</label>
+                <select class="form-select form-select-sm" id="txProject" onchange="updateAddAdvancedBadge()"><option value="">— ไม่ระบุ —</option></select>
+              </div>
             </div>
           </div>
 
-          <div class="p-2 bg-light border rounded-3 mb-2 d-none" id="installmentBox">
-            <div class="row g-2">
-              <div class="col-6"><label class="form-label small text-primary fw-semibold mb-1">รูปแบบการหักยอด</label>
-                <select class="form-select form-select-sm border-primary" id="txFreqMode" onchange="onFreqModeChange()">
-                  <option value="once">รายครั้ง (ครั้งเดียว)</option><option value="monthly">รายเดือน (ผ่อน/ต่อเนื่อง)</option>
-                </select>
-              </div>
-              <div class="col-6 d-none" id="monthsCountCol"><label class="form-label small text-primary fw-semibold mb-1">จำนวนงวด (เดือน)</label>
-                <input type="number" min="2" max="60" class="form-control form-control-sm border-primary fw-bold text-center" id="txInstallments" value="3">
-              </div>
-            </div>
-          </div>
-
-          <div class="row g-2 mb-3">
-            <div class="col-6" id="txProjectCol"><label class="form-label small text-muted mb-1">🎯 โปรเจกต์พิเศษ</label><select class="form-select form-select-sm rounded-3" id="txProject"><option value="">— ไม่ระบุ —</option></select></div>
-            <div class="col-6" id="txNoteCol"><label class="form-label small text-muted mb-1">บันทึกช่วยจำ</label><input type="text" class="form-control form-control-sm rounded-3" id="txNote" placeholder="ร้านค้า/รายละเอียด"></div>
-          </div>
-
-          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-4 shadow-sm">บันทึกข้อมูล</button>
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-4 shadow-sm" style="font-size:14px;">บันทึกข้อมูล</button>
         </form>
       </div>
     </div>
 
     <!-- ==================== TAB 3: BILLS ==================== -->
     <div id="tab-bills" class="page-section">
-      <div class="card-modern p-3 border-start border-4 border-warning">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">🔔 แจ้งเตือนบิลอัตโนมัติ (08:00 น.)</h6><div class="text-muted" style="font-size:11px;">รวมบิลประจำ + ยอดครบกำหนดบัตรเครดิตทุกใบ</div></div>
-          <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="triggerSwitch" style="width:3.1em;height:1.55em;" onchange="onToggleTrigger(this)"></div>
+      <!-- Clean Unpaid Summary + Filter Pills -->
+      <div class="card-modern p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <div class="text-muted" style="font-size:11px;">ยอดบิลค้างชำระรอบนี้ (<span id="billsUnpaidCnt">0</span> รายการ)</div>
+            <div class="fs-4 fw-bold text-danger lh-sm money-val" id="billsUnpaidSum">฿0</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-3" style="font-size:11px;" onclick="toggleSection('sec-bill-notif')">⚙️ ตั้งค่าเตือน</button>
         </div>
-        <div class="d-flex justify-content-between align-items-center py-2 border-top">
-          <div><div class="fw-bold small">🌙 สรุปงบกินรายวันอัตโนมัติ (18:00 น.)</div><div class="text-muted" style="font-size:11px;">ส่งสรุปงบกิน โก้ & แต เข้าแชททุกเย็น</div></div>
-          <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="eveningSummarySwitch" style="width:3.1em;height:1.55em;" onchange="onToggleEveningSummary(this)"></div>
-        </div>
-        <div class="row g-2 align-items-center pt-2 border-top">
-          <div class="col-7"><label class="small text-muted mb-0">แจ้งเตือนล่วงหน้า (วัน):</label></div>
-          <div class="col-5 d-flex gap-1">
-            <input type="number" min="0" max="15" class="form-control form-control-sm text-center fw-bold" id="leadDaysInput" value="3">
-            <button class="btn btn-sm btn-outline-primary" onclick="saveLeadDays()">บันทึก</button>
+
+        <!-- Collapsible Bill Notification Controls -->
+        <div id="sec-bill-notif" class="d-none p-2 bg-light rounded-4 border mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div><div class="fw-bold small">🔔 แจ้งเตือนบิลอัตโนมัติ (08:00 น.)</div><div class="text-muted" style="font-size:10.5px;">รวมบิลประจำ + บัตรเครดิต</div></div>
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="triggerSwitch" style="width:2.8em;height:1.4em;" onchange="onToggleTrigger(this)"></div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center py-2 border-top">
+            <div><div class="fw-bold small">🌙 สรุปงบกินประจำวัน (18:00 น.)</div><div class="text-muted" style="font-size:10.5px;">ส่งเข้าแชท Telegram / LINE</div></div>
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="eveningSummarySwitch" style="width:2.8em;height:1.4em;" onchange="onToggleEveningSummary(this)"></div>
+          </div>
+          <div class="row g-2 align-items-center pt-2 border-top">
+            <div class="col-7"><label class="small text-muted mb-0">แจ้งเตือนล่วงหน้า (วัน):</label></div>
+            <div class="col-5 d-flex gap-1">
+              <input type="number" min="0" max="15" class="form-control form-control-sm text-center fw-bold" id="leadDaysInput" value="3">
+              <button class="btn btn-sm btn-primary px-2" onclick="saveLeadDays()">เซฟ</button>
+            </div>
+          </div>
+          <div class="mt-2 pt-2 border-top d-flex justify-content-between align-items-center">
+            <span class="acc-badge" id="billNotifBadge">-</span>
+            <div class="d-flex gap-1">
+              <button class="btn btn-sm btn-white border text-primary rounded-pill px-2 py-0" style="font-size:11px;" onclick="testSendReminder()">ทดสอบแจ้งบิล</button>
+              <button class="btn btn-sm btn-white border text-success rounded-pill px-2 py-0" style="font-size:11px;" onclick="testChatPing()">ทดสอบแชท</button>
+            </div>
           </div>
         </div>
-        <div class="mt-2 d-flex justify-content-end gap-2">
-          <button class="btn btn-sm btn-light border text-primary" style="font-size:11px;" onclick="testSendReminder()">🔔 ทดสอบแจ้งบิล</button>
-          <button class="btn btn-sm btn-light border text-success" style="font-size:11px;" onclick="testChatPing()">💬 ทดสอบแชท</button>
-        </div>
-      </div>
 
-      <div class="card-modern p-3">
-        <h6 class="fw-bold mb-2">📅 ตารางวันครบกำหนดชำระรายเดือน (DueDay)</h6>
+        <div class="seg-bar mb-3">
+          <button type="button" class="seg-btn active" id="billF_all" onclick="setBillFilter('all')">ทั้งหมด</button>
+          <button type="button" class="seg-btn" id="billF_unpaid" onclick="setBillFilter('unpaid')">ยังไม่จ่าย</button>
+          <button type="button" class="seg-btn" id="billF_paid" onclick="setBillFilter('paid')">จ่ายแล้ว</button>
+        </div>
+
         <div id="billsContainer" class="d-flex flex-column gap-2"></div>
       </div>
     </div>
 
-    <!-- ==================== TAB 4: SETTINGS ==================== -->
+    <!-- ==================== TAB 4: SETTINGS (CLEAN iOS GROUPED ACCORDION) ==================== -->
     <div id="tab-settings" class="page-section">
-      <!-- Device Profile & PWA Connection -->
-      <div class="card-modern p-3 border-start border-4 border-primary">
+      <!-- Profile & Connection Top Card -->
+      <div class="card-modern p-3">
         <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0">👤 โปรไฟล์เครื่องนี้ & การเชื่อมต่อ</h6>
-          <button class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:11px;" onclick="openApiSetupSheet()">ตั้งค่า URL / Key</button>
+          <h6 class="fw-bold mb-0" style="font-size:14px;">👤 โปรไฟล์เครื่องนี้</h6>
+          <span class="badge bg-light text-dark border d-none text-truncate" id="uiSheetNameBadge" style="max-width:190px;font-size:10px;"></span>
         </div>
-        <div class="mb-2">
-          <label class="text-muted d-block mb-1" style="font-size:11px;">เครื่องนี้ใช้งานในชื่อ (ตั้งค่าเริ่มต้นหน้าจดรายวันอัตโนมัติ):</label>
-          <div class="btn-group btn-group-sm w-100">
-            <input type="radio" class="btn-check" name="deviceProfileRadio" id="profGo" value="Go" onchange="setDeviceProfile('Go')">
-            <label class="btn btn-outline-primary fw-semibold" for="profGo">💙 โก้ (Go)</label>
-            <input type="radio" class="btn-check" name="deviceProfileRadio" id="profKratae" value="Kratae" onchange="setDeviceProfile('Kratae')">
-            <label class="btn btn-outline-danger fw-semibold" for="profKratae">🩷 แต (Kratae)</label>
-          </div>
+        <div class="btn-group btn-group-sm w-100 mb-2">
+          <input type="radio" class="btn-check" name="deviceProfileRadio" id="profGo" value="Go" onchange="setDeviceProfile('Go')">
+          <label class="btn btn-outline-primary fw-semibold py-2" for="profGo">💙 โก้ (Go)</label>
+          <input type="radio" class="btn-check" name="deviceProfileRadio" id="profKratae" value="Kratae" onchange="setDeviceProfile('Kratae')">
+          <label class="btn btn-outline-danger fw-semibold py-2" for="profKratae">🩷 แต (Kratae)</label>
         </div>
-        <div class="text-muted mb-2" style="font-size:11px;" id="apiConnStatusText">กำลังตรวจสอบโหมดการเชื่อมต่อ...</div>
+        <div class="text-muted mb-2" style="font-size:10.5px;" id="apiConnStatusText">กำลังตรวจสอบการเชื่อมต่อ...</div>
         <div class="d-flex gap-2">
-          <button class="btn btn-sm btn-light border flex-fill" style="font-size:11px;" onclick="copyMagicShareLink()">🔗 ลิงก์เชื่อมปลอดภัย (ให้แต)</button>
-          <button class="btn btn-sm btn-light border flex-fill" style="font-size:11px;" onclick="loadData(true)">🔄 รีซิงก์ตอนนี้</button>
+          <button class="btn btn-sm btn-light border flex-fill rounded-3" style="font-size:11px;" onclick="openApiSetupSheet()">🔑 URL / Key</button>
+          <button class="btn btn-sm btn-light border flex-fill rounded-3" style="font-size:11px;" onclick="copyMagicShareLink()">🔗 ส่งให้แต</button>
+          <button class="btn btn-sm btn-light border flex-fill rounded-3" style="font-size:11px;" onclick="loadData(true)">🔄 รีซิงก์</button>
         </div>
       </div>
 
-      <!-- Chat & AI -->
-      <div class="card-modern p-3 border-start border-4 border-info">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0">🤖 แจ้งเตือนแชท & AI (สลิป / พิมพ์จด / วิเคราะห์)</h6>
-          <span class="badge bg-light text-dark border" id="notifStatusBadges" style="font-size:10px;">-</span>
-        </div>
-        <form onsubmit="submitNotifSettings(event)">
-          <div class="mb-2"><label class="text-muted" style="font-size:10px;">Gemini API Key</label><input type="password" id="cfgGeminiKey" class="form-control form-control-sm" placeholder="AIzaSy... (ปล่อยว่างถ้าไม่เปลี่ยน)"></div>
-          <div class="row g-2 mb-2">
-            <div class="col-6"><label class="text-muted" style="font-size:10px;">Telegram Bot Token</label><input type="password" id="cfgTgToken" class="form-control form-control-sm" placeholder="12345:ABC..."></div>
-            <div class="col-6"><label class="text-muted" style="font-size:10px;">Telegram Chat/Group ID</label><input type="text" id="cfgTgChatId" class="form-control form-control-sm" placeholder="-100123456"></div>
-          </div>
-          <div class="row g-2 mb-2">
-            <div class="col-6"><label class="text-muted" style="font-size:10px;">LINE Channel Token</label><input type="password" id="cfgLineToken" class="form-control form-control-sm" placeholder="Bearer Token..."></div>
-            <div class="col-6"><label class="text-muted" style="font-size:10px;">LINE User / Group ID</label><input type="text" id="cfgLineTarget" class="form-control form-control-sm" placeholder="Uxxxx / Cxxxx"></div>
-          </div>
-          <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-info btn-sm text-white flex-fill fw-bold">บันทึกการตั้งค่าแชท/AI</button>
-            <button type="button" class="btn btn-outline-success btn-sm" onclick="testChatPing()">ทดสอบส่ง</button>
-          </div>
-        </form>
-      </div>
+      <div class="section-kicker">การจัดการระบบ & ตั้งค่า</div>
 
-      <!-- Custom Categories & Monthly Category Budgets (v2.2) -->
-      <div class="card-modern p-3 border-start border-4 border-success">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">🏷️ หมวดหมู่ & เพดานงบรายเดือน</h6><div class="text-muted" style="font-size:10px;">ตั้งงบ (บาท/เดือน) เพื่อดูแถบเตือนในหน้า Monthly</div></div>
-          <button class="btn btn-sm btn-outline-success py-0 px-2" style="font-size:11px;" onclick="openCategoryModal()">+ เพิ่มหมวด</button>
-        </div>
-        <div id="categoriesManageList" class="d-flex flex-column gap-2"></div>
-      </div>
-
-      <!-- Custom Quick-Add Presets Manager (v2.2) -->
-      <div class="card-modern p-3 border-start border-4" style="border-color:#ec4899 !important;">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0">⚡ จัดการปุ่มจดด่วน (Quick Presets)</h6>
-          <button class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:11px;" onclick="openAddPresetModal()">+ เพิ่มปุ่มลัด</button>
-        </div>
-        <div id="presetsManageList" class="d-flex flex-column gap-2"></div>
-      </div>
-
-      <!-- Accounts & Credit Cards -->
-      <div class="card-modern p-3 border-start border-4 border-warning">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0">💳 ช่องทางชำระ & บัตรเครดิต (Accounts)</h6>
-          <button class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:11px;" onclick="openAddAccountSheet()">+ เพิ่มบัตร/บัญชี</button>
-        </div>
-        <div id="accountsManageList" class="d-flex flex-column gap-2"></div>
-      </div>
-
-      <!-- Auto Backup 7 Days -->
-      <div class="card-modern p-3 border-start border-4 border-dark">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">🛡️ สำรองและกู้คืนข้อมูล (7 วัน)</h6><div class="text-muted" style="font-size:11px;">สำรองอัตโนมัติทุกวัน 02:00 น.</div></div>
-          <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="backupTriggerSwitch" style="width:3.1em;height:1.55em;" onchange="onToggleBackupTrigger(this)"></div>
-        </div>
-        <div class="row g-2 align-items-center pt-2 border-top">
-          <div class="col-7"><select class="form-select form-select-sm" id="backupVersionSelect"><option value="">กำลังโหลด...</option></select></div>
-          <div class="col-5 d-flex gap-1">
-            <button class="btn btn-sm btn-outline-secondary flex-fill" style="font-size:11px;" onclick="triggerManualBackup()">Backup</button>
-            <button class="btn btn-sm btn-danger flex-fill" style="font-size:11px;" onclick="triggerRestoreBackup()">Restore</button>
+      <!-- Clean Grouped Accordion List -->
+      <div class="acc-group">
+        <!-- 1. Chat & AI -->
+        <div class="acc-item">
+          <button type="button" class="acc-head" onclick="toggleSection('sec-ai')">
+            <div class="acc-left">
+              <span class="acc-ico">🤖</span>
+              <div><div class="acc-title">แจ้งเตือนแชท & AI</div><div class="acc-sub">Gemini Key, Telegram, LINE</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-badge" id="notifStatusBadges">-</span><span class="acc-chev" id="chev-sec-ai">›</span></div>
+          </button>
+          <div id="sec-ai" class="acc-body d-none">
+            <form onsubmit="submitNotifSettings(event)" class="pt-2">
+              <div class="mb-2"><label class="text-muted" style="font-size:10px;">Gemini API Key</label><input type="password" id="cfgGeminiKey" class="form-control form-control-sm" placeholder="AIzaSy... (ปล่อยว่างถ้าไม่เปลี่ยน)"></div>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><label class="text-muted" style="font-size:10px;">Telegram Bot Token</label><input type="password" id="cfgTgToken" class="form-control form-control-sm" placeholder="12345:ABC..."></div>
+                <div class="col-6"><label class="text-muted" style="font-size:10px;">Telegram Chat/Group ID</label><input type="text" id="cfgTgChatId" class="form-control form-control-sm" placeholder="-100123456"></div>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6"><label class="text-muted" style="font-size:10px;">LINE Channel Token</label><input type="password" id="cfgLineToken" class="form-control form-control-sm" placeholder="Bearer Token..."></div>
+                <div class="col-6"><label class="text-muted" style="font-size:10px;">LINE User / Group ID</label><input type="text" id="cfgLineTarget" class="form-control form-control-sm" placeholder="Uxxxx / Cxxxx"></div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary btn-sm flex-fill fw-semibold rounded-3">บันทึกการตั้งค่า</button>
+                <button type="button" class="btn btn-light border btn-sm text-success rounded-3" onclick="testChatPing()">ทดสอบส่ง</button>
+              </div>
+            </form>
           </div>
         </div>
-      </div>
 
-      <!-- Add Fixed Plan -->
-      <div class="card-modern p-3">
-        <h6 class="fw-bold mb-2">➕ เพิ่มรายการใหม่ลง Fix Plan</h6>
-        <form onsubmit="submitNewFixedPlan(event)">
-          <div class="row g-2 mb-2">
-            <div class="col-6"><select class="form-select form-select-sm rounded-3" id="fpNewOwner"><option value="Go">Go (โก้)</option><option value="Kratae">Kratae (แต)</option><option value="Shared">Shared</option></select></div>
-            <div class="col-6"><select class="form-select form-select-sm rounded-3" id="fpNewType"><option value="รายจ่ายประจำ/หนี้">รายจ่ายประจำ/หนี้</option><option value="รายรับ">รายรับ / เงินคืน</option></select></div>
+        <!-- 2. Accounts & Credit Cards -->
+        <div class="acc-item">
+          <button type="button" class="acc-head" onclick="toggleSection('sec-acc')">
+            <div class="acc-left">
+              <span class="acc-ico">💳</span>
+              <div><div class="acc-title">บัญชี & บัตรเครดิต</div><div class="acc-sub">ช่องทางชำระ วันตัดรอบและชำระ</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-badge" id="accCountBadge">0 บัญชี</span><span class="acc-chev" id="chev-sec-acc">›</span></div>
+          </button>
+          <div id="sec-acc" class="acc-body d-none">
+            <div class="d-flex justify-content-end py-2">
+              <button class="btn btn-sm btn-primary rounded-pill px-3" style="font-size:11px;" onclick="openAddAccountSheet()">+ เพิ่มบัตร/บัญชี</button>
+            </div>
+            <div id="accountsManageList" class="d-flex flex-column gap-2"></div>
           </div>
-          <div class="row g-2 mb-2">
-            <div class="col-7"><input type="text" class="form-control form-control-sm rounded-3" id="fpNewCategory" placeholder="ชื่อรายการ..." required></div>
-            <div class="col-5"><select class="form-select form-select-sm rounded-3" id="fpNewAccount"><option value="ธนาคาร">ธนาคาร</option><option value="เงินสด/พร้อมเพย์">เงินสด/พร้อมเพย์</option><option value="CC-KrungSriNow">CC-KrungSriNow</option></select></div>
-          </div>
-          <div class="row g-2 mb-2">
-            <div class="col-4"><input type="number" step="0.01" class="form-control form-control-sm rounded-3 fw-bold text-primary" id="fpNewAmount" placeholder="ยอด/เดือน" required></div>
-            <div class="col-4"><input type="number" min="1" max="31" class="form-control form-control-sm rounded-3 text-center" id="fpNewDueDay" value="30" required></div>
-            <div class="col-4"><input type="number" min="1" max="481" class="form-control form-control-sm rounded-3 text-center" id="fpNewDuration" value="12" required></div>
-          </div>
-          <div class="row g-2 mb-2">
-            <div class="col-6"><input type="date" class="form-control form-control-sm rounded-3" id="fpNewStart" required></div>
-            <div class="col-6"><input type="text" class="form-control form-control-sm rounded-3" id="fpNewNote" placeholder="หมายเหตุ"></div>
-          </div>
-          <button type="submit" class="btn btn-primary btn-sm w-100 py-2 fw-bold rounded-3">+ เพิ่มลง Fix Plan</button>
-        </form>
-      </div>
-
-      <!-- Edit Fixed Plans -->
-      <div class="card-modern p-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0">⚙️ แก้ไข Fix Plan (<span id="fpCount">0</span>)</h6>
-          <select class="form-select form-select-sm" id="fpOwnerFilter" style="width:110px;" onchange="renderFixedPlansList()">
-            <option value="ALL">ทั้งหมด</option><option value="Go">Go</option><option value="Kratae">Kratae</option><option value="Shared">Shared</option>
-          </select>
         </div>
-        <input type="text" class="form-control form-control-sm rounded-3 mb-2" id="fpSearchInput" placeholder="🔍 ค้นหารายการ..." oninput="renderFixedPlansList()">
-        <div id="fixedPlansContainer" class="d-flex flex-column gap-2"></div>
+
+        <!-- 3. Categories & Monthly Budgets -->
+        <div class="acc-item">
+          <button type="button" class="acc-head" onclick="toggleSection('sec-cat')">
+            <div class="acc-left">
+              <span class="acc-ico">🏷️</span>
+              <div><div class="acc-title">หมวดหมู่ & เพดานงบรายเดือน</div><div class="acc-sub">ตั้งงบต่อหมวดสำหรับแถบเตือน</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-badge" id="catCountBadge">0 หมวด</span><span class="acc-chev" id="chev-sec-cat">›</span></div>
+          </button>
+          <div id="sec-cat" class="acc-body d-none">
+            <div class="d-flex justify-content-end py-2">
+              <button class="btn btn-sm btn-primary rounded-pill px-3" style="font-size:11px;" onclick="openCategoryModal()">+ เพิ่มหมวดหมู่</button>
+            </div>
+            <div id="categoriesManageList" class="d-flex flex-column gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 4. Quick Presets -->
+        <div class="acc-item">
+          <button type="button" class="acc-head" onclick="toggleSection('sec-qp')">
+            <div class="acc-left">
+              <span class="acc-ico">⚡</span>
+              <div><div class="acc-title">ปุ่มจดด่วน (Quick Presets)</div><div class="acc-sub">ปุ่มลัดที่ใช้บ่อยในหน้าจดรายวัน</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-badge" id="qpCountBadge">0 ปุ่ม</span><span class="acc-chev" id="chev-sec-qp">›</span></div>
+          </button>
+          <div id="sec-qp" class="acc-body d-none">
+            <div class="d-flex justify-content-end py-2">
+              <button class="btn btn-sm btn-primary rounded-pill px-3" style="font-size:11px;" onclick="openAddPresetModal()">+ เพิ่มปุ่มลัด</button>
+            </div>
+            <div id="presetsManageList" class="d-flex flex-column gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 5. Fixed Plans (Unified List + Add Toggle) -->
+        <div class="acc-item">
+          <button type="button" class="acc-head" onclick="toggleSection('sec-fp')">
+            <div class="acc-left">
+              <span class="acc-ico">📅</span>
+              <div><div class="acc-title">รายการประจำ (Fix Plan)</div><div class="acc-sub">จัดการและเพิ่มรายรับ-รายจ่ายประจำ</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-badge" id="fpCountBadge">0 รายการ</span><span class="acc-chev" id="chev-sec-fp">›</span></div>
+          </button>
+          <div id="sec-fp" class="acc-body d-none">
+            <div class="seg-bar mt-2 mb-2">
+              <button type="button" class="seg-btn active" id="fpSubListBtn" onclick="switchFixPlanSub('list')">รายการที่มี (<span id="fpCount">0</span>)</button>
+              <button type="button" class="seg-btn" id="fpSubAddBtn" onclick="switchFixPlanSub('add')">+ เพิ่มรายการใหม่</button>
+            </div>
+
+            <div id="fpPanelList">
+              <div class="d-flex gap-2 mb-2">
+                <input type="text" class="form-control form-control-sm" id="fpSearchInput" placeholder="🔍 ค้นหารายการ..." oninput="renderFixedPlansList()">
+                <select class="form-select form-select-sm" id="fpOwnerFilter" style="width:98px;" onchange="renderFixedPlansList()">
+                  <option value="ALL">ทั้งหมด</option><option value="Go">Go</option><option value="Kratae">Kratae</option><option value="Shared">Shared</option>
+                </select>
+              </div>
+              <div id="fixedPlansContainer" class="d-flex flex-column gap-2"></div>
+            </div>
+
+            <div id="fpPanelAdd" class="d-none">
+              <form onsubmit="submitNewFixedPlan(event)">
+                <div class="row g-2 mb-2">
+                  <div class="col-6"><select class="form-select form-select-sm" id="fpNewOwner"><option value="Go">Go (โก้)</option><option value="Kratae">Kratae (แต)</option><option value="Shared">Shared</option></select></div>
+                  <div class="col-6"><select class="form-select form-select-sm" id="fpNewType"><option value="รายจ่ายประจำ/หนี้">รายจ่ายประจำ/หนี้</option><option value="รายรับ">รายรับ / เงินคืน</option></select></div>
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-7"><input type="text" class="form-control form-control-sm" id="fpNewCategory" placeholder="ชื่อรายการ..." required></div>
+                  <div class="col-5"><select class="form-select form-select-sm" id="fpNewAccount"><option value="ธนาคาร">ธนาคาร</option><option value="เงินสด/พร้อมเพย์">เงินสด/พร้อมเพย์</option><option value="CC-KrungSriNow">CC-KrungSriNow</option></select></div>
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-4"><input type="number" step="0.01" class="form-control form-control-sm fw-bold text-primary" id="fpNewAmount" placeholder="ยอด/เดือน" required></div>
+                  <div class="col-4"><input type="number" min="1" max="31" class="form-control form-control-sm text-center" id="fpNewDueDay" value="30" required></div>
+                  <div class="col-4"><input type="number" min="1" max="481" class="form-control form-control-sm text-center" id="fpNewDuration" value="12" required></div>
+                </div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6"><input type="date" class="form-control form-control-sm" id="fpNewStart" required></div>
+                  <div class="col-6"><input type="text" class="form-control form-control-sm" id="fpNewNote" placeholder="หมายเหตุ"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm w-100 py-2 fw-semibold rounded-3">+ เพิ่มลง Fix Plan</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Auto Backup 7 Days -->
+        <div class="acc-item">
+          <button type="button" class="acc-head" onclick="toggleSection('sec-bk')">
+            <div class="acc-left">
+              <span class="acc-ico">🛡️</span>
+              <div><div class="acc-title">สำรอง & กู้คืนข้อมูล (7 วัน)</div><div class="acc-sub">สำรองอัตโนมัติทุกวัน 02:00 น.</div></div>
+            </div>
+            <div class="acc-right"><span class="acc-badge" id="bkStatusBadge">-</span><span class="acc-chev" id="chev-sec-bk">›</span></div>
+          </button>
+          <div id="sec-bk" class="acc-body d-none">
+            <div class="d-flex justify-content-between align-items-center py-2">
+              <span class="small fw-medium">เปิดสำรองข้อมูลอัตโนมัติรายวัน</span>
+              <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="backupTriggerSwitch" style="width:2.8em;height:1.4em;" onchange="onToggleBackupTrigger(this)"></div>
+            </div>
+            <div class="row g-2 align-items-center pt-2 border-top">
+              <div class="col-7"><select class="form-select form-select-sm" id="backupVersionSelect"><option value="">กำลังโหลด...</option></select></div>
+              <div class="col-5 d-flex gap-1">
+                <button class="btn btn-sm btn-light border flex-fill" style="font-size:11px;" onclick="triggerManualBackup()">Backup</button>
+                <button class="btn btn-sm btn-danger flex-fill" style="font-size:11px;" onclick="triggerRestoreBackup()">Restore</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- ==================== TAB 5: MONTHLY SAVINGS, TRACKING, AI ADVISOR, INSTALLMENTS, BUDGETS & PROJECTS ==================== -->
+    <!-- ==================== TAB 5: MONTHLY (CLEAN 3 SUB-TABS) ==================== -->
     <div id="tab-tracking" class="page-section">
-      <!-- Selectable Month Savings Card (v2.3) -->
-      <div class="card-modern p-3 border-start border-4 border-success">
+      <!-- Top Selectable Month & Savings Card -->
+      <div class="card-modern p-3">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <div>
-            <h6 class="fw-bold mb-0">💰 เงินเก็บคงเหลือประจำเดือน</h6>
+            <h6 class="fw-bold mb-0" style="font-size:14px;">💰 เงินเก็บคงเหลือ</h6>
             <div class="text-muted" style="font-size:10px;" id="trkSavCycleCaption">เลือกเดือนเพื่อดูยอดเงินเก็บคงเหลือ</div>
           </div>
           <div class="d-flex align-items-center gap-1">
             <button type="button" class="btn btn-sm btn-light border px-2 py-0" id="btnPrevCycle" onclick="stepTrackingCycle(1)" title="เดือนก่อนหน้า">◀</button>
-            <select class="form-select form-select-sm fw-bold text-primary border-primary" id="trackCycleSelect" style="width:102px;font-size:11px;" onchange="renderMonthlyTracking()"></select>
+            <select class="form-select form-select-sm fw-bold text-primary" id="trackCycleSelect" style="width:102px;font-size:11px;" onchange="renderMonthlyTracking()"></select>
             <button type="button" class="btn btn-sm btn-light border px-2 py-0" id="btnNextCycle" onclick="stepTrackingCycle(-1)" title="เดือนถัดไป">▶</button>
           </div>
         </div>
 
         <div class="row g-2 mb-2">
           <div class="col-6">
-            <div class="kpi-mini border-success">
-              <div class="text-muted" style="font-size:10px;">💰 เงินเก็บคงเหลือจริง</div>
+            <div class="kpi-mini">
+              <div class="text-muted" style="font-size:10px;">ยอดจริงสิ้นรอบ</div>
               <div class="fw-bold text-success fs-5 lh-sm mt-1 money-val" id="trkSavActualEnd">฿0</div>
               <div class="text-muted mt-1" style="font-size:9.5px;" id="trkSavActualSub">-</div>
             </div>
           </div>
           <div class="col-6">
-            <div class="kpi-mini border-primary">
-              <div class="text-muted" style="font-size:10px;">📊 ตามแผน Forecast</div>
+            <div class="kpi-mini">
+              <div class="text-muted" style="font-size:10px;">ตามแผน Forecast</div>
               <div class="fw-bold text-primary fs-5 lh-sm mt-1 money-val" id="trkSavForecastEnd">-</div>
               <div class="text-muted mt-1" style="font-size:9.5px;" id="trkSavForecastSub">-</div>
             </div>
@@ -793,46 +1024,57 @@
           <div class="col-4"><div class="kpi-mini py-1 px-1"><div class="text-muted" style="font-size:9.5px;">ตัดจ่ายเงินเก็บ</div><div class="fw-bold text-danger small money-val" id="trkSavOut">-฿0</div></div></div>
         </div>
 
-        <div class="d-flex justify-content-between align-items-center pt-1 border-top" style="font-size:11px;">
+        <div class="d-flex justify-content-between align-items-center pt-1 border-top" style="font-size:10.5px;">
           <span class="fw-semibold" id="trkSavReserveStatus">-</span>
-          <button type="button" class="btn btn-sm btn-light border py-0 px-2" style="font-size:11px;" onclick="openReconcileSheet()">⚖️ กระทบยอด</button>
+          <button type="button" class="btn btn-sm btn-light border rounded-pill py-0 px-2" style="font-size:10.5px;" onclick="openReconcileSheet()">⚖️ กระทบยอด</button>
         </div>
       </div>
 
-      <div class="card-modern p-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">📅 รายการประจำเดือน</h6><div class="text-muted" style="font-size:10px;">ประวัติ • เคลียร์ยอด • วิเคราะห์ AI</div></div>
-          <div class="d-flex gap-1">
-            <button class="btn btn-sm btn-outline-primary px-2" style="font-size:11px;" onclick="runFixedPlans()" title="ดึง Fix Plan (เช็กช่วงวัน & กันซ้ำ)">+Fix</button>
-            <button class="btn btn-sm btn-info text-white px-2" style="font-size:11px;" onclick="runAiMonthlyAdvisor()" title="ให้ AI วิเคราะห์เดือนนี้">🤖</button>
-            <button class="btn btn-sm btn-outline-secondary px-2" style="font-size:11px;" onclick="copyMonthlyDigest()" title="คัดลอกสรุปประจำเดือน">📋</button>
-          </div>
-        </div>
+      <!-- Clean 3-Pill Monthly Sub-Tab Bar -->
+      <div class="seg-bar">
+        <button type="button" class="seg-btn active" id="mSubListBtn" onclick="switchMonthlySub('list')">📝 รายการ</button>
+        <button type="button" class="seg-btn" id="mSubBudgetBtn" onclick="switchMonthlySub('budget')">📊 งบ & ผ่อน</button>
+        <button type="button" class="seg-btn" id="mSubCcBtn" onclick="switchMonthlySub('cc')">💳 บัตร & โปรเจกต์</button>
+      </div>
 
-        <div class="row g-2 mb-3">
-          <div class="col-7"><input type="search" id="trkSearchInput" class="form-control form-control-sm rounded-3" placeholder="🔍 ค้นหาหมวด/บันทึกช่วยจำ..." oninput="renderMonthlyTracking()"></div>
-          <div class="col-5"><select id="trkAccountFilter" class="form-select form-select-sm rounded-3" onchange="renderMonthlyTracking()"><option value="ALL">ทุกช่องทาง</option></select></div>
+      <!-- MONTHLY PANEL 1: TRANSACTIONS & SETTLEMENT -->
+      <div id="monthlyPanelList" class="card-modern p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0" style="font-size:14px;">รายการประจำรอบบิล</h6>
+          <div class="d-flex gap-1">
+            <button class="btn btn-sm btn-light border rounded-pill px-2 py-0" style="font-size:11px;" onclick="runFixedPlans()" title="ดึง Fix Plan">+Fix</button>
+            <button class="btn btn-sm btn-light border text-primary rounded-pill px-2 py-0" style="font-size:11px;" onclick="runAiMonthlyAdvisor()" title="ให้ AI วิเคราะห์เดือนนี้">🤖 AI</button>
+            <button class="btn btn-sm btn-light border rounded-pill px-2 py-0" style="font-size:11px;" onclick="copyMonthlyDigest()" title="คัดลอกสรุปประจำเดือน">📋</button>
+          </div>
         </div>
 
         <div class="row g-2 mb-2">
-          <div class="col-4"><div class="kpi-mini text-center"><div class="text-muted" style="font-size:10px;">💙 โก้</div><div class="fw-bold text-primary small money-val" id="trkGoSum">฿0</div></div></div>
-          <div class="col-4"><div class="kpi-mini text-center"><div class="text-muted" style="font-size:10px;">🩷 แต</div><div class="fw-bold text-danger small money-val" id="trkKrataeSum">฿0</div></div></div>
-          <div class="col-4"><div class="kpi-mini text-center"><div class="text-muted" style="font-size:10px;">🤝 ส่วนกลาง</div><div class="fw-bold text-warning small money-val" id="trkSharedSum">฿0</div></div></div>
+          <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">💙 โก้</div><div class="fw-bold text-primary small money-val" id="trkGoSum">฿0</div></div></div>
+          <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">🩷 แต</div><div class="fw-bold text-danger small money-val" id="trkKrataeSum">฿0</div></div></div>
+          <div class="col-4"><div class="kpi-mini text-center py-2 px-1"><div class="text-muted" style="font-size:10px;">🤝 ส่วนกลาง</div><div class="fw-bold text-warning small money-val" id="trkSharedSum">฿0</div></div></div>
         </div>
 
-        <!-- Shared + Cross-Payer + Custom Split Settlement -->
+        <!-- Compact Settlement Summary -->
         <div class="p-2 bg-light rounded-3 border mb-3" style="font-size:11px;">
-          <div class="d-flex justify-content-between"><span class="text-muted">ส่วนแบ่งส่วนกลาง (โก้ / แต):</span><span><strong class="text-primary money-val" id="trkSharedGoShare">฿0</strong> / <strong class="text-danger money-val" id="trkSharedKrShare">฿0</strong></span></div>
-          <div class="d-flex justify-content-between mt-1"><span class="text-muted">สำรองจ่ายส่วนกลาง (โก้ / แต):</span><span><strong class="text-primary money-val" id="trkPaidGo">฿0</strong> / <strong class="text-danger money-val" id="trkPaidKratae">฿0</strong></span></div>
-          <div class="d-flex justify-content-between mt-1 d-none" id="trkCrossPayerRow"><span class="text-muted">รายการจ่ายแทนกัน (ส่วนตัว):</span><strong class="text-warning money-val" id="trkCrossPayerInfo">-</strong></div>
-          <div class="d-flex justify-content-between mt-1 d-none" id="trkSettledRow"><span class="text-muted">โอนเคลียร์แล้วในรอบนี้:</span><strong class="text-success money-val" id="trkSettledInfo">-</strong></div>
-          <div class="mt-2 pt-2 border-top d-flex justify-content-between align-items-center gap-2">
-            <div class="fw-bold flex-fill text-center" id="trkSettlementBanner">✅ เคลียร์ยอดเท่ากันแล้ว</div>
-            <button type="button" class="btn btn-sm btn-success fw-bold text-nowrap py-1 px-2 d-none" id="btnSettleShared" style="font-size:11px;" onclick="triggerSettleShared()">✅ เคลียร์ยอด</button>
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <div class="fw-bold flex-fill" id="trkSettlementBanner">✅ เคลียร์ยอดเท่ากันแล้ว</div>
+            <button type="button" class="btn btn-sm btn-success fw-semibold rounded-pill text-nowrap py-0 px-2 d-none" id="btnSettleShared" style="font-size:11px;" onclick="triggerSettleShared()">✓ เคลียร์ยอด</button>
+          </div>
+          <div class="text-muted mt-1 pt-1 border-top" style="font-size:10px;">
+            <div class="d-flex justify-content-between"><span>ส่วนแบ่งส่วนกลาง (โก้ / แต):</span><span><strong class="text-primary money-val" id="trkSharedGoShare">฿0</strong> / <strong class="text-danger money-val" id="trkSharedKrShare">฿0</strong></span></div>
+            <div class="d-flex justify-content-between"><span>สำรองจ่ายส่วนกลาง (โก้ / แต):</span><span><strong class="text-primary money-val" id="trkPaidGo">฿0</strong> / <strong class="text-danger money-val" id="trkPaidKratae">฿0</strong></span></div>
+            <div class="d-flex justify-content-between d-none" id="trkCrossPayerRow"><span>จ่ายแทนกัน:</span><strong class="text-warning money-val" id="trkCrossPayerInfo">-</strong></div>
+            <div class="d-flex justify-content-between d-none" id="trkSettledRow"><span>โอนเคลียร์แล้ว:</span><strong class="text-success money-val" id="trkSettledInfo">-</strong></div>
           </div>
         </div>
 
-        <div class="btn-group w-100 mb-3">
+        <!-- Search + Filter -->
+        <div class="row g-2 mb-2">
+          <div class="col-7"><input type="search" id="trkSearchInput" class="form-control form-control-sm" placeholder="🔍 ค้นหาหมวด/บันทึก..." oninput="renderMonthlyTracking()"></div>
+          <div class="col-5"><select id="trkAccountFilter" class="form-select form-select-sm" onchange="renderMonthlyTracking()"><option value="ALL">ทุกช่องทาง</option></select></div>
+        </div>
+
+        <div class="btn-group w-100 mb-2">
           <input type="radio" class="btn-check" name="trkOwnerTab" id="trkTabGo" value="Go" checked onchange="renderMonthlyTracking()">
           <label class="btn btn-outline-primary btn-sm" for="trkTabGo">💙 Go (<span id="cntGo">0</span>)</label>
           <input type="radio" class="btn-check" name="trkOwnerTab" id="trkTabKratae" value="Kratae" onchange="renderMonthlyTracking()">
@@ -844,56 +1086,58 @@
         <div id="trackingList" class="list-group list-group-flush"></div>
       </div>
 
-      <!-- Category Budgets & MoM Trend (v2.2) -->
-      <div class="card-modern p-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">📊 รายจ่ายรายหมวด • งบ & เทียบเดือนก่อน</h6><div class="text-muted" style="font-size:10px;">▲/▼ เทียบกับรอบบิลก่อนหน้า • ตั้งเพดานงบได้ที่แท็บตั้งค่า</div></div>
+      <!-- MONTHLY PANEL 2: CATEGORY BUDGETS & INSTALLMENTS -->
+      <div id="monthlyPanelBudget" class="d-none">
+        <div class="card-modern p-3">
+          <h6 class="fw-bold mb-1" style="font-size:14px;">📊 รายจ่ายรายหมวด & เทียบเดือนก่อน</h6>
+          <div class="text-muted mb-3" style="font-size:10.5px;">▲/▼ เทียบกับรอบบิลก่อนหน้า • ตั้งงบรายหมวดในแท็บตั้งค่า</div>
+          <div id="categoryBreakdownBox" class="d-flex flex-column gap-2"></div>
         </div>
-        <div id="categoryBreakdownBox" class="d-flex flex-column gap-2"></div>
+
+        <div class="card-modern p-3">
+          <div class="mb-2">
+            <h6 class="fw-bold mb-0" style="font-size:14px;">📦 รายการผ่อนที่กำลังเดินอยู่</h6>
+            <div class="text-muted" style="font-size:11px;">ผ่อนรวม <strong class="text-primary money-val" id="instMonthlySum">฿0</strong>/ด. • คงเหลือ <strong class="text-danger money-val" id="instRemainSum">฿0</strong></div>
+          </div>
+          <div id="installmentTrackerBox" class="d-flex flex-column gap-2"></div>
+        </div>
       </div>
 
-      <!-- Active Installment Tracker (v2.2) -->
-      <div class="card-modern p-3 border-start border-4 border-info">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">📦 รายการผ่อนที่กำลังเดินอยู่</h6><div class="text-muted" style="font-size:10px;">ภาระผ่อนรวมเดือนละ <strong class="text-primary money-val" id="instMonthlySum">฿0</strong> • คงเหลือรวม <strong class="text-danger money-val" id="instRemainSum">฿0</strong></div></div>
-        </div>
-        <div id="installmentTrackerBox" class="d-flex flex-column gap-2"></div>
-      </div>
-
-      <!-- Credit Cards Summary -->
-      <div class="card-modern p-3 border-start border-4 border-warning">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">💳 สรุปยอดบัตรเครดิต (CC-*)</h6><div class="text-muted" style="font-size:10px;">รวมทุกบัตรเครดิตตามรอบบิล</div></div>
-          <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-warning fw-semibold" id="btnCcCycle" onclick="setCcViewMode('cycle')" style="font-size:10px;">รอบที่เลือก</button>
-            <button type="button" class="btn btn-outline-warning text-dark" id="btnCcUnbilled" onclick="setCcViewMode('unbilled')" style="font-size:10px;">รอตัดรอบ</button>
+      <!-- MONTHLY PANEL 3: CREDIT CARDS & PROJECTS -->
+      <div id="monthlyPanelCc" class="d-none">
+        <div class="card-modern p-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div><h6 class="fw-bold mb-0" style="font-size:14px;">💳 สรุปบัตรเครดิต (CC-*)</h6><div class="text-muted" style="font-size:10px;">รวมทุกใบตามรอบบิล</div></div>
+            <div class="btn-group btn-group-sm">
+              <button type="button" class="btn btn-warning fw-semibold" id="btnCcCycle" onclick="setCcViewMode('cycle')" style="font-size:10px;">รอบที่เลือก</button>
+              <button type="button" class="btn btn-outline-warning text-dark" id="btnCcUnbilled" onclick="setCcViewMode('unbilled')" style="font-size:10px;">รอตัดรอบ</button>
+            </div>
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">รวมทั้งหมด</div><div class="fw-bold money-val" style="font-size:12px;" id="ccTotalSum">฿0</div></div></div>
+            <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">Go / Kratae</div><div class="fw-bold text-primary money-val" style="font-size:11px;" id="ccGoKrataeSum">฿0 / ฿0</div></div></div>
+            <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">Shared</div><div class="fw-bold text-warning money-val" style="font-size:12px;" id="ccSharedSum">฿0</div></div></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0" style="font-size:11px;">
+              <thead class="table-light"><tr><th>วันที่</th><th>รายการ / บัตร</th><th>รอบชำระ</th><th class="text-end">ยอด</th><th></th></tr></thead>
+              <tbody id="ccSummaryTableBody"></tbody>
+            </table>
           </div>
         </div>
-        <div class="row g-2 mb-2">
-          <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">รวมทั้งหมด</div><div class="fw-bold money-val" style="font-size:12px;" id="ccTotalSum">฿0</div></div></div>
-          <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">Go / Kratae</div><div class="fw-bold text-primary money-val" style="font-size:11px;" id="ccGoKrataeSum">฿0 / ฿0</div></div></div>
-          <div class="col-4"><div class="kpi-mini text-center py-1"><div class="text-muted" style="font-size:10px;">Shared</div><div class="fw-bold text-warning money-val" style="font-size:12px;" id="ccSharedSum">฿0</div></div></div>
-        </div>
-        <div class="table-responsive">
-          <table class="table table-sm table-hover align-middle mb-0" style="font-size:11px;">
-            <thead class="table-light"><tr><th>วันที่</th><th>รายการ / บัตร</th><th>รอบชำระ</th><th class="text-end">ยอด</th><th></th></tr></thead>
-            <tbody id="ccSummaryTableBody"></tbody>
-          </table>
-        </div>
-      </div>
 
-      <!-- Project Budgets -->
-      <div class="card-modern p-3 border-start border-4" style="border-color:#7c3aed !important;">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <div><h6 class="fw-bold mb-0">🎯 งบโปรเจกต์พิเศษ</h6><div class="text-muted" style="font-size:10px;">แตะที่การ์ดเพื่อดูรายการ & สลิปของโปรเจกต์นั้น</div></div>
-          <button class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size:11px;" onclick="openAddProjectModal()">+ เพิ่มโปรเจกต์</button>
+        <div class="card-modern p-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div><h6 class="fw-bold mb-0" style="font-size:14px;">🎯 งบโปรเจกต์พิเศษ</h6><div class="text-muted" style="font-size:10px;">แตะที่การ์ดเพื่อดูรายการและสลิป</div></div>
+            <button class="btn btn-sm btn-primary rounded-pill px-3" style="font-size:11px;" onclick="openAddProjectModal()">+ เพิ่ม</button>
+          </div>
+          <div id="projectBudgetsContainer" class="d-flex flex-column gap-2"></div>
         </div>
-        <div id="projectBudgetsContainer" class="d-flex flex-column gap-2"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== BOTTOM SHEETS ==================== -->
+  <!-- ==================== BOTTOM SHEETS (ALL 10 PRESERVED) ==================== -->
 
   <!-- 1. API Setup -->
   <div class="modal modal-bottom-sheet" id="apiSetupModal" tabindex="-1">
@@ -907,8 +1151,8 @@
           <div class="text-muted" style="font-size:11px;">* ตั้งค่าครั้งเดียวจำไว้ในเครื่อง iPhone และแชร์ลิงก์แบบปลอดภัย (#hash) ให้แตได้ทันที</div>
         </div>
         <div class="modal-footer py-2 border-0">
-          <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ปิด</button>
-          <button type="submit" class="btn btn-sm btn-primary fw-bold px-4">บันทึก & เชื่อมต่อ</button>
+          <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ปิด</button>
+          <button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">บันทึก & เชื่อมต่อ</button>
         </div>
       </form>
     </div></div>
@@ -918,7 +1162,7 @@
   <div class="modal modal-bottom-sheet" id="reconcileModal" tabindex="-1">
     <div class="modal-dialog"><div class="modal-content">
       <div class="sheet-handle"></div>
-      <div class="modal-header py-2 border-0"><h6 class="modal-title fw-bold">⚖️ กระทบยอดบัญชีจริง (Reconciliation)</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-header py-2 border-0"><h6 class="modal-title fw-bold">⚖️ กระทบยอดบัญชีจริง</h6><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <form onsubmit="submitReconcile(event)">
         <div class="modal-body py-2">
           <div class="mb-2">
@@ -940,8 +1184,8 @@
           </div>
         </div>
         <div class="modal-footer py-2 border-0">
-          <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button>
-          <button type="submit" class="btn btn-sm btn-primary fw-bold px-4">ปรับยอดส่วนต่างอัตโนมัติ</button>
+          <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">ปรับยอดส่วนต่างอัตโนมัติ</button>
         </div>
       </form>
     </div></div>
@@ -962,12 +1206,12 @@
           </div>
           <div class="mb-2"><label class="small text-muted">หมายเหตุ</label><input type="text" id="newAccNote" class="form-control form-control-sm" placeholder="รายละเอียด"></div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-bold px-4">+ เพิ่มบัญชี</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">+ เพิ่มบัญชี</button></div>
       </form>
     </div></div>
   </div>
 
-  <!-- 4. Edit Transaction (with Cross-Payer, Split%, TransferTo & Direct Slip Upload!) -->
+  <!-- 4. Edit Transaction -->
   <div class="modal modal-bottom-sheet" id="editTxModal" tabindex="-1">
     <div class="modal-dialog"><div class="modal-content">
       <div class="sheet-handle"></div>
@@ -1000,16 +1244,16 @@
           <div class="mb-2">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <label class="small text-muted mb-0">สลิป / ใบเสร็จ</label>
-              <label class="btn btn-xs btn-outline-info py-0 px-2 mb-0" style="font-size:11px;cursor:pointer;">
+              <label class="btn btn-xs btn-outline-primary rounded-pill py-0 px-2 mb-0" style="font-size:11px;cursor:pointer;">
                 📷 แนบ/เปลี่ยนรูปสลิป
                 <input type="file" id="editSlipInput" accept="image/*" class="d-none" onchange="handleEditSlipSelected(this)">
               </label>
             </div>
-            <input type="url" id="editTxReceipt" class="form-control form-control-sm" placeholder="https://drive.google.com/... หรือกดปุ่มแนบรูปด้านขวา">
-            <div id="editSlipReadyHint" class="text-success small mt-1 d-none">✅ เลือกรูปสลิปใหม่พร้อมอัปโหลดขึ้น Drive แล้ว</div>
+            <input type="url" id="editTxReceipt" class="form-control form-control-sm" placeholder="https://drive.google.com/... หรือกดปุ่มแนบรูป">
+            <div id="editSlipReadyHint" class="text-success small mt-1 d-none">✅ เลือกรูปสลิปใหม่พร้อมอัปโหลดแล้ว</div>
           </div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-bold px-4">บันทึกการแก้ไข</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">บันทึก</button></div>
       </form>
     </div></div>
   </div>
@@ -1025,7 +1269,7 @@
           <div class="mb-2"><label class="small text-muted">งบประมาณ (บาท)</label><input type="number" id="newPrjBudget" class="form-control form-control-sm fw-bold text-primary" placeholder="50000" required></div>
           <div class="mb-2"><label class="small text-muted">หมายเหตุ</label><input type="text" id="newPrjNote" class="form-control form-control-sm"></div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-bold px-4">+ สร้างโปรเจกต์</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">+ สร้างโปรเจกต์</button></div>
       </form>
     </div></div>
   </div>
@@ -1044,7 +1288,7 @@
           </div>
           <div class="mb-2"><label class="small text-muted">หมายเหตุ</label><input type="text" id="editPrjNote" class="form-control form-control-sm"></div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-bold px-4">บันทึก</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">บันทึก</button></div>
       </form>
     </div></div>
   </div>
@@ -1060,7 +1304,7 @@
     </div></div>
   </div>
 
-  <!-- 6. Add/Edit Asset Modal (v2.2) -->
+  <!-- 6. Add/Edit Asset Modal -->
   <div class="modal modal-bottom-sheet" id="assetModal" tabindex="-1">
     <div class="modal-dialog"><div class="modal-content">
       <div class="sheet-handle"></div>
@@ -1076,12 +1320,12 @@
           <div class="mb-2"><label class="small text-muted">มูลค่าปัจจุบัน (บาท)</label><input type="number" step="0.01" inputmode="decimal" id="astValue" class="form-control form-control-sm fw-bold text-success" required></div>
           <div class="mb-2"><label class="small text-muted">หมายเหตุ</label><input type="text" id="astNote" class="form-control form-control-sm"></div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-success fw-bold px-4">บันทึก</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-success fw-semibold rounded-pill px-4">บันทึก</button></div>
       </form>
     </div></div>
   </div>
 
-  <!-- 7. Add/Edit Tax Deduction Modal (v2.2) -->
+  <!-- 7. Add/Edit Tax Deduction Modal -->
   <div class="modal modal-bottom-sheet" id="taxModal" tabindex="-1">
     <div class="modal-dialog"><div class="modal-content">
       <div class="sheet-handle"></div>
@@ -1099,12 +1343,12 @@
             <div class="col-6"><label class="small text-muted">หมายเหตุ</label><input type="text" id="taxEditNote" class="form-control form-control-sm"></div>
           </div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-bold px-4">บันทึก</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">บันทึก</button></div>
       </form>
     </div></div>
   </div>
 
-  <!-- 8. Add/Edit Category Budget Modal (v2.2) -->
+  <!-- 8. Add/Edit Category Budget Modal -->
   <div class="modal modal-bottom-sheet" id="categoryModal" tabindex="-1">
     <div class="modal-dialog"><div class="modal-content">
       <div class="sheet-handle"></div>
@@ -1119,12 +1363,12 @@
           </div>
           <div class="mb-2"><label class="small text-muted">หมายเหตุ</label><input type="text" id="catEditNote" class="form-control form-control-sm"></div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-success fw-bold px-4">บันทึกหมวดหมู่</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-success fw-semibold rounded-pill px-4">บันทึก</button></div>
       </form>
     </div></div>
   </div>
 
-  <!-- 9. Add Quick Preset Modal (v2.2) -->
+  <!-- 9. Add Quick Preset Modal -->
   <div class="modal modal-bottom-sheet" id="presetModal" tabindex="-1">
     <div class="modal-dialog"><div class="modal-content">
       <div class="sheet-handle"></div>
@@ -1141,12 +1385,12 @@
           </div>
           <div class="mb-2"><label class="small text-muted">หมวดหมู่</label><select id="qpCategory" class="form-select form-select-sm"></select></div>
         </div>
-        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-bold px-4">+ เพิ่มปุ่มลัด</button></div>
+        <div class="modal-footer py-2 border-0"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button><button type="submit" class="btn btn-sm btn-primary fw-semibold rounded-pill px-4">+ เพิ่มปุ่มลัด</button></div>
       </form>
     </div></div>
   </div>
 
-  <!-- 10. AI Monthly Advisor Modal (v2.2) -->
+  <!-- 10. AI Monthly Advisor Modal -->
   <div class="modal modal-bottom-sheet" id="aiAdvisorModal" tabindex="-1">
     <div class="modal-dialog"><div class="modal-content">
       <div class="sheet-handle"></div>
@@ -1157,18 +1401,18 @@
     </div></div>
   </div>
 
-  <!-- Bottom Nav -->
+  <!-- Sleek Frosted Bottom Nav -->
   <div class="bottom-nav">
-    <button class="nav-btn active" id="nav-dashboard" onclick="switchTab('dashboard', this)"><span class="nav-icon">📊</span><span>Dashboard</span></button>
-    <button class="nav-btn" id="nav-add" onclick="switchTab('add', this)"><span class="nav-icon">➕</span><span>จดรายวัน</span></button>
+    <button class="nav-btn active" id="nav-dashboard" onclick="switchTab('dashboard', this)"><span class="nav-icon">📊</span><span>ภาพรวม</span></button>
+    <button class="nav-btn" id="nav-tracking" onclick="switchTab('tracking', this)"><span class="nav-icon">📅</span><span>รายเดือน</span></button>
+    <button class="nav-btn nav-btn-add" id="nav-add" onclick="switchTab('add', this)"><span class="nav-icon">＋</span><span>จดรายวัน</span></button>
     <button class="nav-btn" id="nav-bills" onclick="switchTab('bills', this)"><span class="nav-icon">🔔</span><span>บิล</span></button>
     <button class="nav-btn" id="nav-settings" onclick="switchTab('settings', this)"><span class="nav-icon">⚙️</span><span>ตั้งค่า</span></button>
-    <button class="nav-btn" id="nav-tracking" onclick="switchTab('tracking', this)"><span class="nav-icon">📅</span><span>Monthly</span></button>
   </div>
 
   <script>
-    const CACHE_KEY = 'gk_fin_cache_v232';
-    const OFFLINE_QUEUE_KEY = 'gk_fin_offline_queue_v232';
+    const CACHE_KEY = 'gk_fin_cache_v24';
+    const OFFLINE_QUEUE_KEY = 'gk_fin_offline_queue_v24';
     const API_URL_KEY = 'gk_fin_api_url';
     const API_SECRET_KEY = 'gk_fin_api_secret';
     const THEME_KEY = 'gk_fin_theme';
@@ -1343,7 +1587,7 @@
       updateOfflineQueueUI();
 
       try {
-        const cached = localStorage.getItem(CACHE_KEY) || localStorage.getItem('gk_fin_cache_v23') || localStorage.getItem('gk_fin_cache_v22');
+        const cached = localStorage.getItem(CACHE_KEY) || localStorage.getItem('gk_fin_cache_v232') || localStorage.getItem('gk_fin_cache_v23') || localStorage.getItem('gk_fin_cache_v22');
         if (cached) {
           appData = JSON.parse(cached);
           renderApp(appData, true);
@@ -1395,7 +1639,7 @@
       document.documentElement.setAttribute('data-theme', mode);
       document.getElementById('themeBtn').innerText = mode === 'dark' ? '☀️' : '🌙';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', mode === 'dark' ? '#020617' : '#1e3a8a');
+      if (meta) meta.setAttribute('content', mode === 'dark' ? '#070b14' : '#0f172a');
     }
 
     function toggleTheme() {
@@ -1483,7 +1727,10 @@
         ? Number(data.savingsAsOfToday) : (Number(data.savingsLedgerBalance) || 0);
       const reserveTarget = Number(data.emergencyReserve) || 50000;
       const curSavEl = document.getElementById('uiCurrentSavings');
-      curSavEl.innerText = (curSav < 0 ? '-฿' : '฿') + Math.round(Math.abs(curSav)).toLocaleString();
+      const curSavFormatted = (curSav < 0 ? '-฿' : '฿') + Math.round(Math.abs(curSav)).toLocaleString();
+      curSavEl.innerText = curSavFormatted;
+      const slimSavEl = document.getElementById('slimSavVal');
+      if (slimSavEl) slimSavEl.innerText = curSavFormatted;
       curSavEl.className = 'fs-4 fw-bold lh-sm mt-1 money-val ' + (curSav < 0 ? 'text-danger' : 'text-white');
 
       const resDiff = curSav - reserveTarget;
@@ -1597,6 +1844,37 @@
       populateTrackingCycles(data.availableCycles, data.currentCycle);
       renderProjectBudgets(data.projectBudgets || []);
       renderChart(data.monthlySummary);
+
+      // v2.4 Clean UI summary badges & connected sheet name
+      const accCnt = document.getElementById('accCountBadge');
+      if (accCnt) accCnt.innerText = (data.accounts || []).length + ' บัญชี';
+      const catCnt = document.getElementById('catCountBadge');
+      if (catCnt) catCnt.innerText = (data.categories || []).length + ' หมวด';
+      const qpCnt = document.getElementById('qpCountBadge');
+      if (qpCnt) qpCnt.innerText = (data.quickPresets || []).length + ' ปุ่ม';
+      const fpBadge = document.getElementById('fpCountBadge');
+      if (fpBadge) fpBadge.innerText = (data.fixedPlansList || []).length + ' รายการ';
+      const bkBadge = document.getElementById('bkStatusBadge');
+      if (bkBadge) {
+        bkBadge.innerText = data.hasBackupTrigger ? 'เปิดอัตโนมัติ' : 'ปิดอยู่';
+        bkBadge.className = 'acc-badge ' + (data.hasBackupTrigger ? 'acc-badge-ok' : '');
+      }
+      const billBadge = document.getElementById('billNotifBadge');
+      if (billBadge) {
+        const onCnt = (data.hasReminderTrigger ? 1 : 0) + (data.hasEveningSummaryTrigger ? 1 : 0);
+        billBadge.innerText = onCnt > 0 ? `เปิดอยู่ ${onCnt}/2` : 'ปิดอยู่';
+        billBadge.className = 'acc-badge ' + (onCnt > 0 ? 'acc-badge-ok' : '');
+      }
+      const shEl = document.getElementById('uiSheetNameBadge');
+      if (shEl) {
+        if (data.spreadsheetName) {
+          shEl.innerText = '📄 ' + data.spreadsheetName;
+          shEl.classList.remove('d-none');
+        } else {
+          shEl.classList.add('d-none');
+        }
+      }
+      updateAddAdvancedBadge();
     }
 
     // ==========================================
@@ -2003,6 +2281,8 @@
 
         onOwnerChange(false);
         onPaymentRuleChange();
+        if (ai.project || ai.owner === 'Shared' || (ai.paidBy && ai.owner && ai.paidBy !== ai.owner)) toggleAddAdvanced(true);
+        updateAddAdvancedBadge();
         inp.value = '';
         showToast(`✨ กรอกให้แล้ว: ฿${(ai.amount || 0).toLocaleString()} (${ai.category})`, 'ok');
       } catch (err) {
@@ -2274,7 +2554,7 @@
       document.getElementById('txCategoryCol').classList.toggle('d-none', isTransfer);
       document.getElementById('txTransferToCol').classList.toggle('d-none', !isTransfer);
       document.getElementById('txProjectCol').classList.toggle('d-none', isTransfer);
-      document.getElementById('txNoteCol').className = isTransfer ? 'col-12' : 'col-6';
+      document.getElementById('txNoteCol').className = 'mb-2';
       document.getElementById('txAccountLabel').innerText = isTransfer ? 'จากบัญชี (ต้นทาง)' : 'ช่องทางการชำระ';
 
       const splitGo = Math.min(100, Math.max(0, Number(document.getElementById('txSplitGoPct').value) || 50));
@@ -2284,43 +2564,45 @@
       if (isTransfer) {
         document.getElementById('installmentBox').classList.add('d-none');
         if (accName === toName) {
-          box.className = 'alert alert-danger py-2 px-3 mb-2 rounded-3';
+          box.className = 'rule-pill border-0 text-danger bg-danger bg-opacity-10';
           box.innerHTML = '<strong>⚠️ บัญชีซ้ำกัน:</strong> กรุณาเลือกบัญชีต้นทางและปลายทางให้ต่างกัน';
         } else if (t === 'Savings' && toT === 'FoodBudget') {
-          box.className = 'alert alert-info py-2 px-3 mb-2 rounded-3';
+          box.className = 'rule-pill border-0';
           box.innerHTML = `<strong>🔁 โอนเติมงบกิน:</strong> หัก <strong>💰 ${escHtml(accName)} (-)</strong> และ <strong>+เพิ่ม 🍽️ งบกิน (${ownerTargetTxt})</strong> ทันที (ไม่นับเป็นรายจ่ายซ้ำ)`;
         } else if (t === 'FoodBudget' && toT === 'Savings') {
-          box.className = 'alert alert-success py-2 px-3 mb-2 rounded-3';
+          box.className = 'rule-pill border-0';
           box.innerHTML = `<strong>🔁 โอนคืนเงินเก็บ:</strong> ลด <strong>🍽️ งบกิน (${ownerTargetTxt}) (-)</strong> และ <strong>+เพิ่ม 💰 ${escHtml(toName)}</strong> ทันที`;
         } else if (toT === 'FoodBudget') {
-          box.className = 'alert alert-info py-2 px-3 mb-2 rounded-3';
+          box.className = 'rule-pill border-0';
           box.innerHTML = `<strong>🔁 โอนเข้าเงินกิน:</strong> <strong>+เพิ่ม 🍽️ งบกิน (${ownerTargetTxt})</strong> ทันที`;
         } else if (t === 'FoodBudget') {
-          box.className = 'alert alert-warning py-2 px-3 mb-2 rounded-3';
+          box.className = 'rule-pill border-0';
           box.innerHTML = `<strong>🔁 โอนออกจากเงินกิน:</strong> ลด <strong>🍽️ งบกิน (${ownerTargetTxt}) (-)</strong> ทันที`;
         } else {
-          box.className = 'alert alert-secondary py-2 px-3 mb-2 rounded-3';
+          box.className = 'rule-pill border-0';
           box.innerHTML = `<strong>🔁 โอนระหว่างบัญชี:</strong> ${escHtml(accName)} → ${escHtml(toName)} (ไม่นับเป็นรายรับ/รายจ่าย)`;
         }
       } else if (t === 'FoodBudget') {
-        box.className = 'alert alert-info py-2 px-3 mb-2 rounded-3';
+        box.className = 'rule-pill border-0';
         box.innerHTML = isIncome
           ? `<strong>🍽️ รายรับเข้าเงินกิน:</strong> <strong>+เพิ่มงบกินคงเหลือ (${ownerTargetTxt})</strong> ทันที (ไม่กระทบยอดเงินเก็บ/Forecast)`
           : `<strong>🍽️ เงินกิน:</strong> หักงบกินรายวันของ ${ownerTargetTxt} (ไม่กระทบยอด Forecast)`;
         document.getElementById('installmentBox').classList.add('d-none');
         document.getElementById('txFreqMode').value = 'once';
       } else if (t === 'CreditCard') {
-        box.className = 'alert alert-warning py-2 px-3 mb-2 rounded-3';
+        box.className = 'rule-pill border-0';
         box.innerHTML = `<strong>💳 ${escHtml(accName)}:</strong> ตัดรอบวันที่ ${acc ? acc.cutoffDay : 10} ครบชำระวันที่ ${acc ? acc.dueDay : 30} (รวมหักใน Forecast รอบบิลถัดไป)`;
         document.getElementById('installmentBox').classList.remove('d-none');
       } else {
-        box.className = 'alert alert-success py-2 px-3 mb-2 rounded-3';
+        box.className = 'rule-pill border-0';
         box.innerHTML = isIncome
           ? `<strong>💰 รายรับเข้า ${escHtml(accName)}:</strong> +เพิ่มยอดเงินเก็บคงเหลือและใน Forecast`
           : `<strong>💰 ${escHtml(accName)}:</strong> ไม่หักงบกินรายวัน แต่นำไปหักลบใน Forecast`;
         document.getElementById('installmentBox').classList.remove('d-none');
       }
       onFreqModeChange();
+      if (isShared && !isIncome) toggleAddAdvanced(true);
+      updateAddAdvancedBadge();
     }
 
     function onFreqModeChange() {
@@ -3096,8 +3378,33 @@
       showToast(r && r.sent ? `ส่งแจ้งเตือนแล้ว (${r.count} รายการ ผ่าน ${r.channels.join(', ')})` : 'ไม่มีบิลใกล้ครบกำหนด', 'ok');
     }
 
+    let billFilterMode = 'all';
+    function setBillFilter(mode) {
+      billFilterMode = mode;
+      ['all', 'unpaid', 'paid'].forEach(m => {
+        const btn = document.getElementById('billF_' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+      if (appData) renderBills(appData.billsList);
+    }
+
     function renderBills(bills) {
-      document.getElementById('billsContainer').innerHTML = (bills || []).map(b => {
+      const allBills = bills || [];
+      const unpaidBills = allBills.filter(b => !b.isPaidThisCycle);
+      const unpaidTotal = unpaidBills.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+      const sumEl = document.getElementById('billsUnpaidSum');
+      if (sumEl) sumEl.innerText = '฿' + Math.round(unpaidTotal).toLocaleString();
+      const cntEl = document.getElementById('billsUnpaidCnt');
+      if (cntEl) cntEl.innerText = unpaidBills.length;
+
+      const filtered = billFilterMode === 'unpaid' ? unpaidBills
+        : (billFilterMode === 'paid' ? allBills.filter(b => b.isPaidThisCycle) : allBills);
+
+      if (!filtered.length) {
+        document.getElementById('billsContainer').innerHTML = '<div class="empty-state">🎉 ไม่มีรายการบิลในหมวดนี้</div>';
+        return;
+      }
+      document.getElementById('billsContainer').innerHTML = filtered.map(b => {
         const cls = b.isPaidThisCycle ? 'due-badge-paid' : (b.daysUntilDue === 0 ? 'due-badge-urgent' : (b.daysUntilDue <= appData.remindDaysBefore ? 'due-badge-soon' : 'due-badge-ok'));
         const txt = b.isPaidThisCycle ? `✓ จ่ายแล้ว (${b.nextDueStr})` : (b.daysUntilDue === 0 ? '⚠️ วันนี้!' : `อีก ${b.daysUntilDue} วัน (${b.nextDueStr})`);
         const ccTag = b.isCreditCardBill ? '<span class="badge badge-cc ms-1" style="font-size:9px;">💳 บัตรเครดิตอัตโนมัติ</span>' : '';
@@ -3222,8 +3529,87 @@
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
       if (btn) btn.classList.add('active');
+
+      // Context-aware Hero: Full summary cards on Dashboard, sleek 1-row bar on other tabs
+      const isDash = (name === 'dashboard');
+      const heroWrap = document.getElementById('heroCardsWrap');
+      const heroHdr = document.getElementById('mainHeroHeader');
+      const slimDebt = document.getElementById('slimTopMetrics');
+      if (heroWrap) heroWrap.classList.toggle('d-none', !isDash);
+      if (heroHdr) heroHdr.classList.toggle('hero-compact', !isDash);
+      if (slimDebt) slimDebt.classList.toggle('d-none', isDash);
+
       if (name === 'settings') loadBackupsLazy();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // v2.4 Clean UI Helpers (Accordions, Sub-tabs, Progressive Disclosure)
+    // ==========================================
+    function toggleSection(secId) {
+      const body = document.getElementById(secId);
+      const chev = document.getElementById('chev-' + secId);
+      if (!body) return;
+      const opening = body.classList.contains('d-none');
+      body.classList.toggle('d-none', !opening);
+      if (chev) chev.classList.toggle('open', opening);
+    }
+
+    function toggleAddAdvanced(forceOpen) {
+      const panel = document.getElementById('addAdvancedPanel');
+      const chev = document.getElementById('chev-addAdv');
+      if (!panel) return;
+      const shouldOpen = (forceOpen === true) ? true : (forceOpen === false ? false : panel.classList.contains('d-none'));
+      panel.classList.toggle('d-none', !shouldOpen);
+      if (chev) chev.classList.toggle('open', shouldOpen);
+    }
+
+    function updateAddAdvancedBadge() {
+      const b = document.getElementById('addAdvSummary');
+      if (!b) return;
+      const parts = [];
+      const owner = (document.getElementById('txOwner') || {}).value;
+      const paidBy = (document.getElementById('txPaidBy') || {}).value;
+      const freq = (document.getElementById('txFreqMode') || {}).value;
+      const prj = (document.getElementById('txProject') || {}).value;
+      if (owner === 'Shared') parts.push('หาร ' + (document.getElementById('txSplitGoPct').value || 50) + '%');
+      else if (paidBy && owner && paidBy !== owner) parts.push(paidBy + ' จ่ายแทน');
+      if (freq === 'monthly') parts.push('ผ่อน ' + (document.getElementById('txInstallments').value || 3) + ' ด.');
+      if (prj) parts.push('🎯 ' + prj);
+      b.innerText = parts.length ? parts.join(' • ') : 'จ่ายแทน • ผ่อน • โปรเจกต์';
+      b.className = parts.length ? 'text-primary fw-semibold' : 'text-muted';
+    }
+
+    function switchOverviewChart(mode) {
+      document.getElementById('chartWrapDebt').classList.toggle('d-none', mode !== 'debt');
+      document.getElementById('chartWrapFlow').classList.toggle('d-none', mode !== 'flow');
+      document.getElementById('chartTabDebt').classList.toggle('active', mode === 'debt');
+      document.getElementById('chartTabFlow').classList.toggle('active', mode === 'flow');
+      if (mode === 'flow' && appData) renderChart(appData.monthlySummary);
+      if (mode === 'debt' && appData) renderDebtDoughnut(appData.loans);
+    }
+
+    function switchWealthSub(mode) {
+      document.getElementById('wealthPanelAssets').classList.toggle('d-none', mode !== 'assets');
+      document.getElementById('wealthPanelTax').classList.toggle('d-none', mode !== 'tax');
+      document.getElementById('wealthTabAssets').classList.toggle('active', mode === 'assets');
+      document.getElementById('wealthTabTax').classList.toggle('active', mode === 'tax');
+    }
+
+    function switchMonthlySub(mode) {
+      document.getElementById('monthlyPanelList').classList.toggle('d-none', mode !== 'list');
+      document.getElementById('monthlyPanelBudget').classList.toggle('d-none', mode !== 'budget');
+      document.getElementById('monthlyPanelCc').classList.toggle('d-none', mode !== 'cc');
+      document.getElementById('mSubListBtn').classList.toggle('active', mode === 'list');
+      document.getElementById('mSubBudgetBtn').classList.toggle('active', mode === 'budget');
+      document.getElementById('mSubCcBtn').classList.toggle('active', mode === 'cc');
+    }
+
+    function switchFixPlanSub(mode) {
+      document.getElementById('fpPanelList').classList.toggle('d-none', mode !== 'list');
+      document.getElementById('fpPanelAdd').classList.toggle('d-none', mode !== 'add');
+      document.getElementById('fpSubListBtn').classList.toggle('active', mode === 'list');
+      document.getElementById('fpSubAddBtn').classList.toggle('active', mode === 'add');
     }
   </script>
 </body>
